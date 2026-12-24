@@ -1,0 +1,73 @@
+{
+  "addon": "iv_audio_m13.pbo",
+  "cues": {
+    "iv_m13_aa_intercept": {
+      "bytes": 24074,
+      "channels": 1,
+      "codec": "Vorbis",
+      "frames": 48510,
+      "peak_dbfs": -2.9758,
+      "rate": 22050,
+      "seconds": 2.2,
+      "sha256": "42eb729cfc2f04d4370e9ed5a73cc40bfd13f905971670fe39c0f8a53a770e31",
+      "source": "audio_m13.py / procedural synthesis",
+      "use": "a guided round is stopped in the air",
+      "volume": 0.6
+    },
+    "iv_m13_bst_grad": {
+      "bytes": 34962,
+      "channels": 1,
+      "codec": "Vorbis",
+      "frames": 72765,
+      "peak_dbfs": -2.9999,
+      "rate": 22050,
+      "seconds": 3.3,
+      "sha256": "423d162f1bf9f10bc303f14b3506a1f574a19a2815b81674c068a9600b6e4a2d",
+      "source": "audio_m13.py / procedural synthesis",
+      "use": "Grad Salvo is called",
+      "volume": 0.56
+    },
+    "iv_m13_promo_rankup": {
+      "bytes": 16641,
+      "channels": 1,
+      "codec": "Vorbis",
+      "frames": 52920,
+      "peak_dbfs": -3.0106,
+      "rate": 22050,
+      "seconds": 2.4,
+      "sha256": "12a97c08c3d6a6350535edc0bb31596bf07705c7548f6444c5803ecbd7a27e75",
+      "source": "audio_m13.py / procedural synthesis",
+      "use": "the player reaches a commander rank",
+      "volume": 0.55
+    },
+    "iv_m13_srf_jammer": {
+      "bytes": 36851,
+      "channels": 1,
+      "codec": "Vorbis",
+      "frames": 57330,
+      "peak_dbfs": -3.009,
+      "rate": 22050,
+      "seconds": 2.6,
+      "sha256": "40e63e76a36b2ee5b9118e5169945911135729fc1a7470e98e5e92d6ae890b8f",
+      "source": "audio_m13.py / procedural synthesis",
+      "use": "Radar Jammer opens",
+      "volume": 0.5
+    },
+    "iv_m13_vng_strike": {
+      "bytes": 13013,
+      "channels": 1,
+      "codec": "Vorbis",
+      "frames": 55125,
+      "peak_dbfs": -3.0231,
+      "rate": 22050,
+      "seconds": 2.5,
+      "sha256": "256d3407477db58622e748c70d5b019c5ab669a2f13bc971221c023fc0acc72e",
+      "source": "audio_m13.py / procedural synthesis",
+      "use": "Precision Strike is called",
+      "volume": 0.56
+    }
+  },
+  "sha256": "cbe123d16b9bb103985d4650777e161d2c6c67da308ec346074d1611bcd9091e",
+  "target_dbfs": -3.0,
+  "tolerance_db": 0.05
+}

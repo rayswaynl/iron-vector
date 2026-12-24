@@ -1,0 +1,146 @@
+{
+  "name": "Iron Vector",
+  "version": "14.0-M14",
+  "addons": {
+    "iv_audio.pbo": {
+      "bytes": 940127,
+      "sha256": "62678eb0e6acedaec3b43edfa581d839599bb41ccc0c3ec87f707a3bc2593d3e"
+    },
+    "iv_audio_m11.pbo": {
+      "bytes": 110990,
+      "sha256": "ecbd3386b74d4960695a4db0e27c9d84161f1aee98182a551a7f14e14554997e"
+    },
+    "iv_audio_m13.pbo": {
+      "bytes": 126667,
+      "sha256": "cbe123d16b9bb103985d4650777e161d2c6c67da308ec346074d1611bcd9091e"
+    },
+    "iv_audio_m14.pbo": {
+      "bytes": 60979,
+      "sha256": "b369af9901e4828a64907d9a79f924b17604c1859ba757341148077b0a5b6e52"
+    },
+    "iv_audio_m6.pbo": {
+      "bytes": 34871,
+      "sha256": "8171d2cf11f429393b13e1881a264c3eba5a2c800aec9f29035cc3ae03108b3e"
+    },
+    "iv_maps_01.pbo": {
+      "bytes": 1057720,
+      "sha256": "8e74992bff6f459503bec1fb081991c1c6126261b26135d14a325cd419d8b6cb"
+    },
+    "iv_maps_02.pbo": {
+      "bytes": 1047462,
+      "sha256": "833b9e8dc20e7d00242f148c0b8ed5050b2a9a61ffa56b0cadcbee3fc2366c1d"
+    },
+    "iv_maps_03.pbo": {
+      "bytes": 1074112,
+      "sha256": "480ce125f2e9e20644eb4771d94f2c163c275dc68033394967ecf5c2777a4a43"
+    },
+    "iv_maps_04.pbo": {
+      "bytes": 1052410,
+      "sha256": "1d77e261ab63b987486bc789ad10d7785d75d7f0543bbafb5b6380100231252f"
+    },
+    "iv_maps_05.pbo": {
+      "bytes": 1067149,
+      "sha256": "95cb6c60e3c6ea4744bf79f8e5ade0af6ed95bd6c3aff46d697fcef63c3981b1"
+    },
+    "iv_maps_06.pbo": {
+      "bytes": 1057101,
+      "sha256": "b68b7c9043255110ef1097a740516dba22dd64b5d03c8fbf8c5b4a4fd2af5ecd"
+    },
+    "iv_maps_07.pbo": {
+      "bytes": 1063726,
+      "sha256": "1cfff841a9578d1abd3910306382e19d40d4a4f5f86f110b62f209d75ee22854"
+    },
+    "iv_maps_08.pbo": {
+      "bytes": 1056771,
+      "sha256": "f4f6326d1941a3a063697677c0e8a4dd8273f1ae51e09def361ebafe2440ceb1"
+    }
+  },
+  "missions": {
+    "M14_Ch01_SaltLineBreak.iv_map01_foundry_basin.pbo": {
+      "bytes": 2596859,
+      "sha256": "ef9aad1f0984fb4c2d2f03559657f00466f3a557143a6fbbcfde6245485606c6"
+    },
+    "M14_Ch02_DerrickHoldout.iv_map02_twin_wells.pbo": {
+      "bytes": 2580491,
+      "sha256": "47abb24fbfecb82e31616bd0a402d9d6b86ae7adbbde6fe8f0f966d0bd7b51d5"
+    },
+    "M14_Ch03_QuayPincer.iv_map03_manifest_quay.pbo": {
+      "bytes": 2611281,
+      "sha256": "91facc2cee1ab3808fd955e5d95da6c589bfdcab71fe8b93edf50865b549c94e"
+    },
+    "M14_Ch04_IronSpearhead.iv_map04_wash_road.pbo": {
+      "bytes": 2581797,
+      "sha256": "ea304bf2db74edba1ef8dff31cfe599be33e69f2611b8f500dd2480aadf7a7b4"
+    },
+    "M14_Ch05_SwitchyardBreach.iv_map05_rail_yard.pbo": {
+      "bytes": 2609228,
+      "sha256": "81f2cdc6faf3427405e17dd4fd94320d5d213c38f86269dfc73e88c1828b81df"
+    },
+    "M14_Ch06_LockgateSqueeze.iv_map06_drydock_channel.pbo": {
+      "bytes": 2589222,
+      "sha256": "0c79449400e60feb75f82f9d163f9f168f65a4d00ab7ac6fcdf28f934b473118"
+    },
+    "M14_Ch07_SignalHold.iv_map07_relay_mesa.pbo": {
+      "bytes": 2601503,
+      "sha256": "dd1f1dc8b8f8ef540ef061e4e9504102d750e39cd34ddbe988fad25bac101a74"
+    },
+    "M14_Ch08_CrownFinale.iv_map08_crown_basin.pbo": {
+      "bytes": 2583550,
+      "sha256": "1df2692aed035b9abb82fb082a45a23ded1a08210bf6edbe9219f25530ee6fcd"
+    },
+    "M14_CrownBasin_Siege.iv_map08_crown_basin.pbo": {
+      "bytes": 2580500,
+      "sha256": "8bc324df21f6a6b3037aabbfb681c968bbd9aecb3fa611951180c6bc99ba1302"
+    },
+    "M14_CrownBasin_Skirmish.iv_map08_crown_basin.pbo": {
+      "bytes": 2580433,
+      "sha256": "3b1ce9795afa2349e3c763f47dc1ddd4608551a93052e104b96bbc161eb8f016"
+    },
+    "M14_DrydockChannel_Skirmish.iv_map06_drydock_channel.pbo": {
+      "bytes": 2587362,
+      "sha256": "ef6a0501d839533becf72a139556a29dbe07b81744a3b59d85c6ae0f592e458d"
+    },
+    "M14_FoundryBasin_Siege.iv_map01_foundry_basin.pbo": {
+      "bytes": 2595452,
+      "sha256": "43b00dd5c5344acf092d1da688a7622956ec74e78e73215269935e7cfa3d0a66"
+    },
+    "M14_FoundryBasin_Skirmish.iv_map01_foundry_basin.pbo": {
+      "bytes": 2595385,
+      "sha256": "c35893f5abb777981b60fb01c1e1c05ff2a0994f43323b8a44ebd6e93b964e47"
+    },
+    "M14_ManifestQuay_Siege.iv_map03_manifest_quay.pbo": {
+      "bytes": 2609873,
+      "sha256": "804f7e5b03f9e00d04ae945f5c26a7831d92199d2578b6823bf4a179a124abcb"
+    },
+    "M14_ManifestQuay_Skirmish.iv_map03_manifest_quay.pbo": {
+      "bytes": 2609806,
+      "sha256": "22f2aa0ae7dacafa108b39980f50e01935caf7bc786dd58a03ae6040dcf9a010"
+    },
+    "M14_RailYard_Skirmish.iv_map05_rail_yard.pbo": {
+      "bytes": 2607222,
+      "sha256": "3b0da5135a0551f2b195c2d0dcf6f8f5dad084f11b13aa2d27061cdb6d1283b8"
+    },
+    "M14_RelayMesa_Skirmish.iv_map07_relay_mesa.pbo": {
+      "bytes": 2599384,
+      "sha256": "74ee94d66b2c5c76d1f820d8182e8f411f744ed26e858486815eb8e3003d8518"
+    },
+    "M14_TwinWells_Skirmish.iv_map02_twin_wells.pbo": {
+      "bytes": 2578997,
+      "sha256": "2da15919df8581063e967954fa3b9004a69be4393ad8164997e5e2be61c6038f"
+    },
+    "M14_WashRoad_Skirmish.iv_map04_wash_road.pbo": {
+      "bytes": 2580646,
+      "sha256": "dbadf5b1e813517c26ddff425e1aed3341b0c7767c00c584fe491fcf2c4c904e"
+    }
+  },
+  "files": {
+    "@IronVector/mod.cpp": {
+      "bytes": 40,
+      "sha256": "f15e689cb5bfa72206fc46de23e1ada7b448d9ed53b32072fed45a110371aff0"
+    },
+    "IronVector.cmd": {
+      "bytes": 3013,
+      "sha256": "499d77c2eb5818ff5feae71295e2f69bb8c3dfbbf19273736884c3007b780230"
+    }
+  }
+}

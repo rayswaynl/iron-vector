@@ -1,0 +1,47 @@
+{
+  "addon": "iv_audio_m14.pbo",
+  "cues": {
+    "iv_m14_boss_alarm": {
+      "bytes": 21889,
+      "channels": 1,
+      "codec": "Vorbis",
+      "frames": 79380,
+      "peak_dbfs": -3.0002,
+      "rate": 22050,
+      "seconds": 3.6,
+      "sha256": "b6ce61c19eb45bfb9097f4c7948400de12884f411ecb5184b52b1e0cb55ccc0e",
+      "source": "audio_m14.py / procedural synthesis",
+      "use": "a boss wave starts, wave 5 and wave 10",
+      "volume": 0.58
+    },
+    "iv_m14_siege_clear": {
+      "bytes": 23787,
+      "channels": 1,
+      "codec": "Vorbis",
+      "frames": 79380,
+      "peak_dbfs": -3.0167,
+      "rate": 22050,
+      "seconds": 3.6,
+      "sha256": "e8d0b7ebf31f31625621e7b8a45cc7a5105d099d361a4ae3f131e03bdc1a8f57",
+      "source": "audio_m14.py / procedural synthesis",
+      "use": "a boss wave is broken",
+      "volume": 0.56
+    },
+    "iv_m14_wave_horn": {
+      "bytes": 14498,
+      "channels": 1,
+      "codec": "Vorbis",
+      "frames": 70560,
+      "peak_dbfs": -2.9778,
+      "rate": 22050,
+      "seconds": 3.2,
+      "sha256": "d1d90372742c28e5bd535e844fa88b0c077cd35b2bae74ba37880a23b7820044",
+      "source": "audio_m14.py / procedural synthesis",
+      "use": "a siege wave starts",
+      "volume": 0.55
+    }
+  },
+  "sha256": "b369af9901e4828a64907d9a79f924b17604c1859ba757341148077b0a5b6e52",
+  "target_dbfs": -3.0,
+  "tolerance_db": 0.05
+}

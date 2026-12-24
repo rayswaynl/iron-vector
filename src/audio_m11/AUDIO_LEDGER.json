@@ -1,0 +1,60 @@
+{
+  "addon": "iv_audio_m11.pbo",
+  "cues": {
+    "iv_m11_alert_barrage": {
+      "bytes": 34064,
+      "channels": 1,
+      "codec": "Vorbis",
+      "frames": 57330,
+      "peak_dbfs": -2.9951,
+      "rate": 22050,
+      "seconds": 2.6,
+      "sha256": "815f415e86f9583c809650c178c70e725b8fdf859379e2e4a0a427d3112250a0",
+      "source": "audio_m11.py / procedural synthesis",
+      "use": "mid-mission cutscene, incoming barrage",
+      "volume": 0.55
+    },
+    "iv_m11_breach_sting": {
+      "bytes": 15791,
+      "channels": 1,
+      "codec": "Vorbis",
+      "frames": 63945,
+      "peak_dbfs": -3.0202,
+      "rate": 22050,
+      "seconds": 2.9,
+      "sha256": "f1cd5767e279e830ef5d8e114818d50b26febe2eb0f8d8d665670ae6774c3668",
+      "source": "audio_m11.py / procedural synthesis",
+      "use": "mid-mission cutscene, breach and crossing",
+      "volume": 0.62
+    },
+    "iv_m11_radio_open": {
+      "bytes": 11330,
+      "channels": 1,
+      "codec": "Vorbis",
+      "frames": 59535,
+      "peak_dbfs": -2.9956,
+      "rate": 22050,
+      "seconds": 2.7,
+      "sha256": "27724ff96821609b8eb1e1bcb897527c7c1b85b8662d151314c5cdd274a6dd53",
+      "source": "audio_m11.py / procedural synthesis",
+      "use": "opening cutscene, first radio line",
+      "volume": 0.44
+    },
+    "iv_m11_victory_crown": {
+      "bytes": 48833,
+      "channels": 1,
+      "codec": "Vorbis",
+      "frames": 154350,
+      "peak_dbfs": -3.0025,
+      "rate": 22050,
+      "seconds": 7.0,
+      "sha256": "8062bd3855917a5721c0969bd75c273f3127bbbeee3a97b91cd86e9c851422bf",
+      "source": "audio_m11.py / procedural synthesis",
+      "use": "campaign finale cutscene",
+      "volume": 0.68
+    }
+  },
+  "sha256": "ecbd3386b74d4960695a4db0e27c9d84161f1aee98182a551a7f14e14554997e",
+  "target_dbfs": -3.0,
+  "tolerance_db": 0.05
+}

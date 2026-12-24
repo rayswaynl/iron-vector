@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.ruff_cache/
+
+# Local builds, recordings and leftovers
+build/
+captures/
+*.mkv
+*.tmp
