@@ -1,4 +1,4 @@
-"""Check this repository: release hashes, sources, sounds, launcher, links, hygiene.
+"""Check this repository: release hashes, sources, sounds, pictures, launcher, links, hygiene.
 
     python -B scripts/verify_release.py
 
@@ -25,10 +25,10 @@ RELEASE = ROOT / "release"
 ADDONS = RELEASE / "@IronVector/addons"
 SKIP = {".git", ".venv", "venv", "build", "__pycache__", ".ruff_cache"}
 BINARY = {".pbo", ".png", ".ogg"}
-CONTENTS = {"maps": {"cpp", "rvmat", "paa", "wrp"}, "audio": {"cpp", "ogg"}, "mission": {"sqf", "ext", "sqm", "paa"}}
+CONTENTS = {"maps": {"cpp", "rvmat", "paa", "wrp"}, "audio": {"cpp", "ogg"}, "portraits": {"cpp", "paa"}, "mission": {"sqf", "ext", "sqm", "paa"}}
 CUES = {"iv_audio.pbo": 28, "iv_audio_m6.pbo": 5, "iv_audio_m11.pbo": 4, "iv_audio_m13.pbo": 5, "iv_audio_m14.pbo": 3}
 LEDGERS = ["audio_m11", "audio_m13", "audio_m14"]
-ADDON_COUNT, MISSION_COUNT = 13, 19
+ADDON_COUNT, MISSION_COUNT, TEXTURE_COUNT = 14, 19, 19
 
 # Things that never belong in a public file. Paths in the docs use placeholders.
 RULES = {
@@ -181,6 +181,24 @@ def config():
     return f"{len(known)} sound classes"
 
 
+# --- pictures in the game -----------------------------------------------------
+def textures():
+    """The picture addon, its ledger and the scripts agree."""
+    folder, name = ROOT / "src/portraits", "iv_portraits.pbo"
+    ledger = json.loads((folder / "PICTURE_LEDGER.json").read_bytes())
+    raw, (_, files) = (ADDONS / name).read_bytes(), archive(ADDONS / name)
+    need((ledger["addon"], ledger["bytes"], ledger["sha256"]) == (name, len(raw), digest(raw)), "addon hash")
+    need(files["config.cpp"] == (folder / "config.cpp").read_bytes(), "src/portraits/config.cpp differs from the addon")
+    need(set(files) - {"config.cpp"} == set(ledger["textures"]) and len(ledger["textures"]) == TEXTURE_COUNT, "texture list")
+    for key, row in ledger["textures"].items():
+        data = files[key]
+        need((digest(data), len(data)) == (row["sha256"], row["bytes"]), f"ledger: {key}")
+        # A texture starts with its type. The first picture follows an empty palette.
+        need(struct.unpack_from("<H", data)[0] == {"DXT1": 0xFF01, "DXT5": 0xFF05}[row["format"]], f"ledger: format of {key}")
+        need(row["origin"], f"ledger: origin of {key}")
+    return f"{len(ledger['textures'])} textures, {sum('AI' in row['origin'] for row in ledger['textures'].values())} of them AI-generated portraits"
+
+
 # --- documents and hygiene ----------------------------------------------------
 def anchors(text):
     """The heading anchors a Git host makes."""
@@ -285,7 +303,7 @@ def decoded():
     return f"{len(cues())} sounds at -3 dBFS"
 
 
-CHECKS = [manifest, archives, sources, launcher, sound, config, links, pictures, hygiene, decoded]
+CHECKS = [manifest, archives, sources, launcher, sound, config, textures, links, pictures, hygiene, decoded]
 
 
 def main():

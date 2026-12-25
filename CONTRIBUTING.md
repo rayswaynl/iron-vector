@@ -33,11 +33,11 @@ Arma 2 OA is older than most SQF guides. Arma 3 commands fail here, sometimes wi
 - Long loops belong in the scheduled match loop or in the background, with short sleeps. The frame callback has to stay light.
 - Global names start with `FC_`. Search first: a second definition of a name silently replaces the first.
 - Only `init.sqf` loads scripts. Add a new script there.
-- In a siege with two players only the server changes the battle. A new action of the second commander needs a command in `fc_mp_v14.sqf` with its own checks, never a public variable of its own.
+- In a siege with two players only the server changes the battle. A new action of the second commander needs a command in `fc_mp_g2.sqf` with its own checks, never a public variable of its own.
 
 ## Change a unit
 
-`src/sqf/fc_roster_v14.sqf` holds one row per unit: name, price, supply, tier, build time, classes, role, turret weapon, damage factor, paint slots and ammunition type. Use classes of Arma 2 or Operation Arrowhead only, so that nobody needs an extra addon. The number of paint slots must match `hiddenSelections` of the class. If it does not, the match stops with a message that names the class. Update [docs/ROSTER.md](docs/ROSTER.md) in the same change.
+`src/sqf/fc_roster_g2.sqf` holds one row per unit: name, price, supply, tier, build time, classes, role, turret weapon, damage factor, paint slots and ammunition type. Use classes of Arma 2 or Operation Arrowhead only, so that nobody needs an extra addon. The number of paint slots must match `hiddenSelections` of the class. If it does not, the match stops with a message that names the class. Update [docs/ROSTER.md](docs/ROSTER.md) in the same change.
 
 ## Add a map
 
@@ -51,24 +51,24 @@ python -B scripts/build_missions.py --unpack RelayMesa_Skirmish
 python -B scripts/build_missions.py --pack build/missions/<folder>
 ```
 
-Rename the folder after your world, change `addOns[]` in `mission.sqm` and replace the map table. The table holds the grid, routes, building pads, crossings and object checks. The terrain and table generators are not published, so plan to write your own. Then add the name to `FC_Theaters` in `fc_setup_v14.sqf`, to `FC_Scenarios` in every map table and to the selector in `description.ext`.
+Rename the folder after your world, change `addOns[]` in `mission.sqm` and replace the map table. The table holds the grid, routes, building pads, crossings and object checks. The terrain and table generators are not published, so plan to write your own. Then add the name to `FC_Theaters` in `fc_setup_g2.sqf`, to `FC_Scenarios` in every map table and to the selector in `description.ext`.
 
 Every sector and both bases must stay reachable in all four states of the two crossings.
 
 ## Add a chapter
 
 1. Unpack the chapter closest to your idea and add its cutscene rows to the map table: `FC_Film`, `FC_Radio`, `FC_Sparks` and `FC_Turns`.
-2. Add the objectives to `FC_Tasks` in `fc_campaign_v14.sqf` and the events to the same script.
-3. Add the title to `FC_Names`, raise `FC_LastChapter` and extend `FC_BlankBook` and `FC_UpgradeBook` in `fc_ledger_v14.sqf`. An old save must keep its crews.
+2. Add the objectives to `FC_Tasks` in `fc_campaign_g2.sqf` and the events to the same script.
+3. Add the title to `FC_Names`, raise `FC_LastChapter` and extend `FC_BlankBook` and `FC_UpgradeBook` in `fc_ledger_g2.sqf`. An old save must keep its crews.
 4. Add the mission to the launcher.
 
 Write your own story and names. Do not use names, voices, music or art from other games.
 
 ## Change a power or a wave
 
-The nine powers are at the top of `src/sqf/fc_promo_v14.sqf`: names, prices, pauses and strike rows. Every strike has to show smoke and sound before it lands, and there has to be a way to answer it.
+The nine powers are at the top of `src/sqf/fc_promo_g2.sqf`: names, prices, pauses and strike rows. Every strike has to show smoke and sound before it lands, and there has to be a way to answer it.
 
-`FC_SiegeTable` in `src/sqf/fc_siege_v14.sqf` holds one row per wave: name, units, mortar strikes, artillery corridors, corridors at once and boss. A unit is its roster row, its lane and whether it goes round the flank. Keep it a fixed table, so that a medal means the same for everyone. Update [docs/ROSTER.md](docs/ROSTER.md) in the same change.
+`FC_SiegeTable` in `src/sqf/fc_siege_g2.sqf` holds one row per wave: name, units, mortar strikes, artillery corridors, corridors at once and boss. A unit is its roster row, its lane and whether it goes round the flank. Keep it a fixed table, so that a medal means the same for everyone. Update [docs/ROSTER.md](docs/ROSTER.md) in the same change.
 
 ## Before you open a pull request
 
@@ -78,7 +78,7 @@ The nine powers are at the top of `src/sqf/fc_promo_v14.sqf`: names, prices, pau
 - [ ] `gitleaks dir . --no-banner --redact` finds nothing.
 - [ ] `osv-scanner scan source -r .` finds nothing, if you touched the Python packages.
 - [ ] `lychee --offline --no-progress .` finds no broken links, if you touched the documents.
-- [ ] New sounds, textures or models are your own work, and [CREDITS.md](CREDITS.md) says how you made them.
+- [ ] New sounds, textures or models are your own work, and [CREDITS.md](CREDITS.md) says how you made them. Say so when a picture is AI-generated.
 - [ ] No game files, no personal paths, no log files.
 
 By opening a pull request you agree to publish your work under the [license](LICENSE) of this repository.

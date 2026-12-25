@@ -25,8 +25,9 @@ The game needs **no third-party client mods**. No library, font or game file is 
 | greenlet | MIT and PSF-2.0 | Offline model of the SQF scheduler |
 | NumPy, SoundFile | as above | Making terrains and sounds |
 | Pillow | MIT-CMU (older versions list it as HPND) | Making textures and map pictures |
+| Google image model | Online service under Google's terms, no code or weights used | Making the six portraits, see the [credits](CREDITS.md) |
 
-Nothing of these ends up in the release files.
+No code of these ends up in the release files. The six portraits do.
 
 ## Build or adopt
 

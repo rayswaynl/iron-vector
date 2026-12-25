@@ -1,0 +1,216 @@
+{
+  "addon": "iv_portraits.pbo",
+  "bytes": 1926781,
+  "sha256": "0819c2be5d579de549f2d3425137a600f13981f39cf65d4d94ed594efcae7aea",
+  "textures": {
+    "bst_arty.paa": {
+      "bytes": 43871,
+      "format": "DXT1",
+      "mips": 7,
+      "sha256": "8e5427d132b976fa74cba4b08d1ad371051acae2823c6308cb4b525db622b40d",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "AI-generated image, cut and toned by script"
+    },
+    "bst_cmd.paa": {
+      "bytes": 43871,
+      "format": "DXT1",
+      "mips": 7,
+      "sha256": "477fc375b6ba134b89b3da8b16a58bcbf85f14875305a5a02d89eaec1db1626a",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "AI-generated image, cut and toned by script"
+    },
+    "comms_bezel.paa": {
+      "bytes": 349749,
+      "format": "DXT5",
+      "mips": 9,
+      "sha256": "b2cb037d7d5e106731850e4db8d3ba817855dbc3b8cec3850abbb93f5997bcc6",
+      "size": [
+        1024,
+        256
+      ],
+      "origin": "drawn by script"
+    },
+    "emblem_bst.paa": {
+      "bytes": 87559,
+      "format": "DXT5",
+      "mips": 7,
+      "sha256": "64746d74da54fe51a7b135a6f538da94fbbba5c874f72c5622d9d68fea781511",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "drawn by script"
+    },
+    "emblem_srf.paa": {
+      "bytes": 87559,
+      "format": "DXT5",
+      "mips": 7,
+      "sha256": "d756ecc67c7781ed7649bb28cdc7b1ba0033db7ad0a95a76c66ed64ec258eae9",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "drawn by script"
+    },
+    "emblem_vng.paa": {
+      "bytes": 87559,
+      "format": "DXT5",
+      "mips": 7,
+      "sha256": "0fcad4b34a65ee5b5d532f2be621465185cfd56a8adf3fc5d3f4b519b9efc26d",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "drawn by script"
+    },
+    "map_prev_01.paa": {
+      "bytes": 43871,
+      "format": "DXT1",
+      "mips": 7,
+      "sha256": "43b8982c67c04bd732f06c48ad06d569d30016647d12771bde762b01b92327fa",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "drawn by script"
+    },
+    "map_prev_02.paa": {
+      "bytes": 43871,
+      "format": "DXT1",
+      "mips": 7,
+      "sha256": "4e8a2be613ce88ed4808e153c705f0294979c22470f9eec5e728bc5363c0db7a",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "drawn by script"
+    },
+    "map_prev_03.paa": {
+      "bytes": 43871,
+      "format": "DXT1",
+      "mips": 7,
+      "sha256": "a7bd5a7b11938b7f29ece2e7f05408562322ed8cb0bc0db6b764ddedf663b252",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "drawn by script"
+    },
+    "map_prev_04.paa": {
+      "bytes": 43871,
+      "format": "DXT1",
+      "mips": 7,
+      "sha256": "448999ff972cd584782cd5dc41632e1f847f64e6e885c0f60febd35c266bae68",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "drawn by script"
+    },
+    "map_prev_05.paa": {
+      "bytes": 43871,
+      "format": "DXT1",
+      "mips": 7,
+      "sha256": "bd9e960bdcd3875e9f4c44486c7fd160742c7d54060028b285bac68ecfa5339e",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "drawn by script"
+    },
+    "map_prev_06.paa": {
+      "bytes": 43871,
+      "format": "DXT1",
+      "mips": 7,
+      "sha256": "678f6614c4c45bd79b585c2c0c0d8619bf883877dc07a1423475d49d0ab007cf",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "drawn by script"
+    },
+    "map_prev_07.paa": {
+      "bytes": 43871,
+      "format": "DXT1",
+      "mips": 7,
+      "sha256": "d50510ebc03d2cf7ff4923add4ee247ae0535797d5becfdc48183d2f50243c06",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "drawn by script"
+    },
+    "map_prev_08.paa": {
+      "bytes": 43871,
+      "format": "DXT1",
+      "mips": 7,
+      "sha256": "381d8d858d06180635917e15e8411447e71a6e2ae1bb3c9ddd7043b1151cd677",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "drawn by script"
+    },
+    "menu_board.paa": {
+      "bytes": 699253,
+      "format": "DXT5",
+      "mips": 9,
+      "sha256": "8c673437937dab5362ac9c84617df2709249bacfc2588619067edfa5d1342801",
+      "size": [
+        1024,
+        512
+      ],
+      "origin": "drawn by script"
+    },
+    "srf_cmd.paa": {
+      "bytes": 43871,
+      "format": "DXT1",
+      "mips": 7,
+      "sha256": "d5fe5354b3e4c16fa7fef45828afa3d145754604b983de1f383f04a4003bdca5",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "AI-generated image, cut and toned by script"
+    },
+    "vng_cmd.paa": {
+      "bytes": 43871,
+      "format": "DXT1",
+      "mips": 7,
+      "sha256": "47c20b2c38ccfd7f9024670f00e878957e08556ccebdca6f29237d21e1c4f4ec",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "AI-generated image, cut and toned by script"
+    },
+    "vng_crew.paa": {
+      "bytes": 43871,
+      "format": "DXT1",
+      "mips": 7,
+      "sha256": "d2f9d403574b7cdebb752f689eda6ce698c54c29574587366bce19689295cf91",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "AI-generated image, cut and toned by script"
+    },
+    "vng_pilot.paa": {
+      "bytes": 43871,
+      "format": "DXT1",
+      "mips": 7,
+      "sha256": "dfd5e2d621ea9e5f82b3ae7616adfa1d693811cec1d7540b6f93bc528b70cd64",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "AI-generated image, cut and toned by script"
+    }
+  }
+}

@@ -8,7 +8,7 @@ Iron Vector runs on the engine of a 2009 military simulator. You build, train an
 
 It needs no third-party addons. The two Steam games and this folder are enough.
 
-> **Release candidate.** This is version 14.0-M14. Part of it has never run in a recorded test on the real engine. [Release status](#release-status) says exactly which part.
+> **Release candidate.** This is version 14.2-G2. Eight of its ten recorded tests on the real engine passed, and nobody has played a full match of it yet. [Release status](#release-status) says exactly what was tested.
 
 ## Three ways to play
 
@@ -26,9 +26,15 @@ It needs no third-party addons. The two Steam games and this folder are enough.
 - **Commander promotions.** Merit from the battle gives three ranks, and each rank unlocks a power that only your faction has. Nine powers in all.
 - **Every strike can be answered.** Smoke and a siren come first. Drive out, block the line of sight, or shoot a guided round out of the sky.
 - **Eight custom maps** on original terrain, each with crossings to breach or demolish. Pathfinding reroutes at once.
+- **Officers who talk to you.** A radio box shows who speaks, with a portrait, a name and the words. Six characters on three sides warn you of waves, strikes and new ranks.
 - **Scripted cutscenes in the engine.** The camera flies over the real map with your own hulls in the shot.
 - **An enemy with a plan.** It builds, saves, raids and pulls units back to defend its base. Three personalities, three difficulty levels.
 - **45 original sounds,** all synthesized for this project.
+
+| New in this version: officers on the radio | New in this version: the setup screen |
+|---|---|
+| ![An officer warns of an artillery corridor over your hulls](docs/images/gameplay_officer_warning.png) | ![Setup screen with both commanders and the map](docs/images/menu_command_setup.png) |
+| Major Molot of the enemy battery announces a corridor. You have five seconds to leave the red zone | Pick the map, both factions, the difficulty and the enemy's tactics |
 
 | | |
 |---|---|
@@ -50,7 +56,7 @@ It needs no third-party addons. The two Steam games and this folder are enough.
 | ![Smoke over the switchgate after the breach](docs/images/ch05_cutscene_breach.png) | ![Smoke over the enemy base after the command post falls](docs/images/ch08_crown_finale.png) |
 | The gate is open and the smoke still hangs over it | The enemy command post is down |
 
-The pictures are captures of scripted test runs, straight from Arma 2: Operation Arrowhead 1.64. The siege picture shows this release, the others show earlier builds. The cutscenes are 16:9 and fill the screen.
+The pictures are captures of scripted test runs, straight from Arma 2: Operation Arrowhead 1.64. The officer warning and the setup screen show this version, the others show earlier builds. Those two and the siege picture come from the siege test, which marks a corridor five seconds ahead. The game gives five to seven. The cutscenes are 16:9 and fill the screen.
 
 ## Quickstart
 
@@ -195,35 +201,56 @@ Camera: `WASD` pans, `Q` and `E` turn, the wheel zooms, `Space` centers. `F10` o
 
 ## Release status
 
-Version 14.0-M14, release candidate 1.1 of this package. Every mission passes the offline checks. The live results below come from scripted runs in the stock Steam version of Arma 2: Operation Arrowhead, 1.64.144629. The recordings last 60 to 85 seconds, the co-op test about half a minute.
+Version 14.2-G2, release candidate 1.2 of this package. Every mission passes the offline checks. The live results below come from scripted runs in the stock Steam version of Arma 2: Operation Arrowhead, 1.64.144629. The recordings last 60 to 85 seconds, the network tests up to a minute.
 
-**Build** is the version of the game that ran. v14 is this release, lower numbers are older. **p5** is the frame rate that 95% of the samples reach or beat. **Lowest** is the single slowest sample. A run is a **Pass** only when the self-test inside the game and a stricter checker that reads the log afterwards both accept it.
+**p5** is the frame rate that 95% of the samples reach or beat. **Lowest** is the single slowest sample: first in the fighting, then in the whole recording. A run is a **Pass** only when the self-test inside the game and a stricter checker that reads the log afterwards both accept it.
 
-| Part | Live result | Build | p5 / lowest FPS | Objects found | Notes |
-|---|---|---|---:|---:|---|
-| Maps 1-6, chapters 1-4 and the skirmish | Pass | v1-v9 | 59.70 / 57.97-58.82 | All | The final three v9 runs, on maps 1, 3 and 6. Earlier passing runs dipped to 46-59 FPS, with p5 at 59.48 or better |
-| Map 7, Relay Mesa | Pass | v10 | 59.70 / 54.61 | 409 of 409 | All 4 vehicles of the column crossed and arrived. Cutting the span made the route 199.0 m longer |
-| Map 8, Crown Basin skirmish | **No live pass yet** | v10 | 59.48 / 55.36 (failed run) | 329 of 329 | Units entered the moat (173 wet samples). An infantry guard was added in v11 and tested offline only |
-| Chapter 5, Switchyard Breach | Pass, then a newer build won in-game but was rejected by the log checker | v11 | 59.70 / 57.14 (55.75 newer) | 445 of 445 | The newer log had 1 gun kill and 1 inferred Close Lance kill. The checker wants 2 gun kills |
-| Chapters 6 and 7 | **Not recorded** | | | | Offline checks only |
-| Chapter 8, Crown Finale | Pass | v11 | 59.70 / 56.34 | 329 of 329 | Reached *Campaign Victory*. 0 vehicle wet samples. No infantry in that run, and the counter covers vehicles only |
-| Promotions, enemy commander | Pass (final v13 build) | v13 | 56.54 / 43.96 | 514 of 514 | Manifest Quay (staged: 5x merit, 800 RP, one hull at 45% damage). Reached rank 3, opened a Repair Bay, fired a 16-round Grad Salvo; player units scattered. Earlier v13 build run was refused by the log checker |
-| Promotions, Vanguard | Passed in-game in 2 of 3 runs on final v13 build, **log checker rejected** | v13 | 59.70 / 57.97 and 59.48 / 56.14 | 346 of 346 | Staged at 3x merit; both runs used all three powers and a Flak Track shot down one shell. Both captures from the first v13 build were also refused; see below |
-| Hold the Basin, compressed | Pass in 1 of 2 runs | v14 | 52.81 / 39.51 | 346 of 346 | 60 seconds on Foundry Basin with only waves 1 and 5: one 16-shell corridor, 2 bosses, bronze medal, 0 wet samples. See below for the failed run |
-| Co-op command gate | Pass | v14 | | | Dedicated server and headless client. Over the network: 5 valid requests accepted, 6 of 6 forged ones refused, 1 late-join sync verified, 0 desyncs; plus 42 of 42 invalid server-side fuzz packets refused. Stand-in battle, see below |
+### This version
 
-None of these runs logged a script error. What the table does not prove:
+Every recording made with the exact scripts of this release, good and bad: eight of ten passed. The frame rates are the lowest of the runs that passed.
 
-- **On v14 itself, only the compressed siege and the co-op gate ran live.** The skirmish, the campaign and the promotions were recorded on older builds. On v14 they pass the offline checks.
-- **Never recorded on any build:** the Crown Basin skirmish as a pass, and chapters 6 and 7.
-- **Four of the nine promotion powers are tested offline only:** Smoke Breakthrough of Bastion, and all three of the Salt Reef Front: Radar Jammer, Flank Ambush and ATGM Pack.
-- **The Vanguard rejection and staged promotion runs.** The promotion captures were staged with accelerated merit (3x for Vanguard, 5x for Bastion, where the enemy also started with 800 RP and one IFV at 45% damage). Both captures from the first v13 build were refused (Vanguard missed all strike hits; Bastion failed the log checker's kill/hit accounting). On the final v13 build, the two Vanguard runs that passed in-game were refused by the log checker for one reason: the game looked for stock Russian radio voices that the Steam version does not have. v14 turns those voices off, and none of its three siege runs, one of them on a candidate build, logged the message. The third Vanguard run on that final v13 build failed in-game on frame rate (p5 45.98, lowest 29.91, against a limit of 50).
-- **The siege recording is a cut, not a siege.** Two of ten waves, eight units at the start, eightfold merit, and a script that presses the keys. Five of the six hulls in the corridor were out when the first shell fell. The other run on the same build failed on frame rate: p5 fell to 45.58 and the lowest sample to 32.65 in the seconds around the corridor.
-- **Full sieges are tested offline only.** That covers all ten waves, silver and gold medals, Manifest Quay and Crown Basin as sieges, and the balance. In the offline model, on normal difficulty and with a large head start, a simple defender cleared all ten waves on Foundry Basin in 4 of 4 runs, on Crown Basin in 3 of 4 and on Manifest Quay in only 1 of 4. No person has played a full siege yet.
-- **Two people have not played it together yet.** The live test used the real request gate and the real network, with a simple stand-in for the battle behind it. The full two-player battle and a player who joins halfway are tested offline only, on a model without packet loss or real delay.
-- **The runs were scripted.** They used self-test copies of the missions, not a person playing a full match.
+| Part | Live result | p5 | Lowest, fight / all | Objects found | What happened |
+|---|---|---:|---:|---:|---|
+| Skirmish on Crown Basin, enemy commander active | Pass, 2 of 2 | 59.70 | 55.75 / 38.19 | 329 of 329 | Vehicles crossed gates of the moat seven and eight times, squads three times in each run. Nobody stood in the water. In one of the runs the game had to put men back on dry ground nine times. No vehicle stuck |
+| Hold the Basin, compressed | **Pass, 2 of 3** | 58.61 | 50.96 / 38.19 | 346 of 346 | Waves 1 and 5 on Foundry Basin: two bosses, one corridor of 16 shells. The test ordered all six hulls in it to drive out. In one of the passing runs all six were clear at the first shell. In the other, five were, and the sixth took two hits and survived. Bronze medal. **In the failed run the game froze twice, for 11.8 and 5.0 seconds**, and then went on to the same medal |
+| Promotion powers, Salt Reef Front and Bastion | Pass, 1 of 1 | 59.48 | 58.18 / 53.16 | 514 of 514 | Radar Jammer, Flank Ambush, ATGM Pack (4 of 4 missiles hit) and Smoke Breakthrough, and an enemy Precision Strike that lost one round to the jammer |
+| Chapter 6, Lockgate Squeeze | **Pass, 2 of 3** | 59.70 | 58.82 / 51.95 | 329 of 329 | The whole chapter, from the opening film to the victory. The failed run was won as well, but with one gun hit where the test wants two |
+| Chapter 7, Signal Hold | Pass, 1 of 1 | 59.70 | 57.97 / 38.84 | 409 of 409 | The whole chapter, from the opening film to the victory |
+| Co-op command gate | Pass | | | | Dedicated server and headless client, both on one PC. 5 valid requests accepted, 6 forged ones and 42 bad packets refused, no desync |
+| Co-op siege, waves 4 and 10 | Pass | | | | The real siege scripts on the same server and client, in an empty desert instead of the shipped map. The second commander joined late, twice. Vehicles drove, and the one in a corridor left it. Nothing was paid twice, both sides agreed at the end, gold medal |
 
-Reports from real matches are welcome, above all for the sieges, co-op, the Crown Basin skirmish and chapters 6 to 8.
+### Earlier versions
+
+These parts were recorded on older builds. On this version they pass the offline checks.
+
+| Part | Build | Live result | p5 / lowest |
+|---|---|---|---:|
+| Maps 1-6, chapters 1-4 and the skirmish | v1-v9 | Pass | 59.70 / 57.97-58.82 in the last three runs |
+| Relay Mesa skirmish | v10 | Pass | 59.70 / 54.61 |
+| Chapter 5, Switchyard Breach | v11 | Pass. A newer v11 build won in the game, but the log checker refused it: one gun kill instead of two | 59.70 / 57.14 |
+| Chapter 8, Crown Finale | v11 | Pass, *Campaign Victory* | 59.70 / 56.34 |
+| Repair Bay and Grad Salvo of Bastion, used by the enemy commander | v13 | Pass, with five times the merit | 56.54 / 43.96 |
+| All three powers of Vanguard | v13 | Won in the game in 2 of 3 runs, but the log checker refused both: the game looked for radio voices that the Steam version does not have. They have been off since v14 | 59.70 / 57.97 and 59.48 / 56.14 |
+
+What this does not prove:
+
+- **No person has played a full match of this version yet.** All runs were scripted, on self-test copies of the missions, on one gaming PC.
+- **A few runs are little.** They show that a part works, not how often. We do not know what froze the siege: the two repeats were smooth, and it happened in none of the other 141 recordings in which we measured the frame rate. If your game stops for seconds, please tell us what was going on. While this version was made, six recordings of earlier scripts failed as well: two on frame rate, one because no missile hit, one because too few squads crossed the moat, and two because a tank got stuck beside a Repair Bay. Each of them got a repair before the runs above. The stuck tank came and went before that too, so watch for it.
+- **The recordings are staged.** The siege is two of ten waves with eight units at the start and eight times the merit. The powers test hands out all ranks at the start. Chapter 7 starts with 1,100 RP instead of 500.
+- **Full sieges are tested offline only.** In that model, on normal difficulty and with a large head start, a simple defender held all ten waves in 13 of 16 runs on Foundry Basin, 4 of 4 on Manifest Quay and 3 of 4 on Crown Basin. Our own target for Crown Basin was 4 of 4. A separate test of 16 runs there, with earlier scripts of this version, held only 8, so **its last wave is probably still too hard**. **With the start a player really gets, that defender never held all ten waves** in 24 runs: its best was wave 9 on Foundry Basin and wave 8 on the other two. A person may do better, but nobody has tried.
+- **Two people have not played it together yet.** The network tests ran a real dedicated server and one scripted client on a single PC, so without the delay and loss of a real network. The siege test also had help: short breaks, and enemies that fall on command.
+- **Known flaws:** in the tightest gaps between parked vehicles a tank can shuffle for up to a quarter of a minute before it is out. When two columns want the same causeway, those who wait can stand in the way of those who come off, and one backs out. In the offline model that happened 6 times in 240 crossings, and 16 times in 1,200 in a larger test, and nobody got stuck. Your own tanks can hit each other: in two recordings one destroyed a friendly vehicle with a single shot from behind.
+
+### New since 1.1
+
+- Officers on the radio, with portraits, and new menus.
+- Squads cross every bridge of Crown Basin. On four of the ten they used to stop or walk all the way round. All ten are tested offline, three of them in the recordings.
+- A fallen gate no longer stops the frame, and vehicles on one-lane causeways give way to each other.
+- The missiles of the ATGM Pack hit their targets.
+- The enemy commander goes on buying after he loses a factory or a yard, and defends them.
+- Alt-Tab lets go of the camera keys.
+
+Reports from real matches are welcome, above all for the sieges and co-op.
 
 ## Build and verify from source
 
@@ -233,7 +260,7 @@ You need Python 3.11 or newer. Run everything from the root of the repository.
 python -B scripts/verify_release.py
 ```
 
-This checks every hash in [the manifest](release/MOD_MANIFEST.json), rebuilds all nineteen missions from `src/sqf` in memory and compares them byte for byte with the release. It also checks sounds, launcher, links and file hygiene. With `pip install -r requirements.txt` it decodes every sound as well.
+This checks every hash in [the manifest](release/MOD_MANIFEST.json), rebuilds all nineteen missions from `src/sqf` in memory and compares them byte for byte with the release. It also checks sounds, pictures, launcher, links and file hygiene. With `pip install -r requirements.txt` it decodes every sound as well.
 
 To change the game, edit the scripts in `src/sqf` and build a playable copy:
 
@@ -246,16 +273,17 @@ The map addons, sounds and textures come ready-made in `release`. The tools that
 
 | Folder | Contents |
 |---|---|
-| `src/sqf` | The game: 28 SQF scripts |
+| `src/sqf` | The game: 30 SQF scripts |
 | `src/audio_m11`, `src/audio_m13`, `src/audio_m14` | The cutscene, promotion and siege sounds with their ledgers |
+| `src/portraits` | The ledger of portraits, emblems and menu pictures, with the origin of each |
 | `src/launcher` | The Windows launcher |
 | `scripts` | Build and verification tools |
 | `docs` | [Roster](docs/ROSTER.md), [controls](docs/CONTROLS.md), [architecture](docs/ARCHITECTURE.md) |
-| `release` | The playable game: 13 addons, 19 missions, launcher and manifest |
+| `release` | The playable game: 14 addons, 19 missions, launcher and manifest |
 
 ## Clean-room and Bohemia Interactive notice
 
-Everything in this repository was made for Iron Vector: scripts, terrains, textures, sounds and story. It contains no names, voices, art or code from other strategy games. Details are in the [credits](CREDITS.md).
+Everything in this repository was made for Iron Vector: scripts, terrains, textures, sounds and story. It contains no names, voices, art or code from other strategy games. The six officer portraits are AI-generated images. Everything else in the pictures of the game is drawn by script. Details are in the [credits](CREDITS.md).
 
 Iron Vector is an unofficial fan project. It is not affiliated with or endorsed by Bohemia Interactive. Arma is a registered trademark of Bohemia Interactive a.s. You need your own licensed copies of Arma 2 and Arma 2: Operation Arrowhead. Vehicles, soldiers, weapons, buildings and effects of those games are used by class name or file path from your installation. No Bohemia Interactive file is included here. Your use of the games and their content stays under the Bohemia Interactive end user licence.
 

@@ -1,6 +1,6 @@
 [project]
 name = "iron-vector"
-version = "14.0.0"
+version = "14.2.0"
 description = "Build and verification tools of Iron Vector, a real-time strategy game for Arma 2: Combined Operations 1.64"
 readme = "README.md"
 license = "MIT"

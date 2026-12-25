@@ -150,7 +150,7 @@ In the campaign `L` does what the objective line says. Crown Finale starts with 
 
 ## Two commanders
 
-Only Hold the Basin has a second seat. The full two-player battle is tested offline only, so expect rough edges. Read the [release status](../README.md#release-status) first.
+Only Hold the Basin has a second seat. Two people have not played a full siege together yet, so expect rough edges. Read the [release status](../README.md#release-status) first.
 
 1. Both players run `release/IronVector.cmd`. Everyone, and a dedicated server too, needs the same version of `@IronVector`.
 2. The host chooses **Multiplayer > New**, picks the map and a mission that ends in *Hold the Basin*, and takes the seat **First commander**.

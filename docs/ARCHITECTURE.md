@@ -2,15 +2,15 @@
 
 [Back to the overview](../README.md)
 
-Iron Vector is a set of missions plus a small addon. Three of the missions also run with two players. The addon holds what the engine must load at start: terrain and sound. Everything else, from the camera to the enemy, is SQF inside the mission.
+Iron Vector is a set of missions plus a small addon. Three of the missions also run with two players. The addon holds what the engine must load at start: terrain, sound and pictures. Everything else, from the camera to the enemy, is SQF inside the mission.
 
 ```mermaid
 flowchart TB
   L[IronVector.cmd] -->|copies| P[19 mission archives]
-  L -->|loads| A["@IronVector: 8 map addons, 5 sound addons"]
+  L -->|loads| A["@IronVector: 8 map addons, 5 sound addons, 1 picture addon"]
   subgraph Mission
     I[init.sqf] --> T[map table: grid, routes, pads, cutscene rows]
-    I --> M[27 script modules]
+    I --> M[29 script modules]
     M --> D[description.ext: panels and dialogs]
   end
   P --> Mission
@@ -24,7 +24,7 @@ flowchart TB
 | Layer | Contents | May use |
 |---|---|---|
 | Bootstrap | `init.sqf`: loads the table and the modules, owns the frame callback and the match loop | Everything below |
-| Modules | `fc_*_v14.sqf`: one subject each | Each other's `FC_` functions at run time |
+| Modules | `fc_*_g2.sqf`: one subject each | Each other's `FC_` functions at run time |
 | Data | Map table, roster, dialogs | Nothing |
 
 Only `init.sqf` loads files. A module never loads another one, so the load order is in one place and there are no upward or circular loads.
@@ -57,7 +57,9 @@ Only `init.sqf` loads files. A module never loads another one, so the load order
 | `fc_mp` | Request gate and shared state for two commanders |
 | `fc_wing` | Co-op battle: the server's picture and the second commander's screen |
 | `fc_ledger` | Crews, ranks, unlocks, the saved company and the saved medals |
-| `fc_cinema` | Cutscene camera, radio lines and effects |
+| `fc_cinema` | Cutscene camera, film lines and effects |
+| `fc_comms` | The radio box: who speaks, with which portrait, name and words |
+| `fc_match` | The match loop and the frame callback |
 | `fc_endgame` | Result screen, rematch and clean-up |
 | `fc_proof` | Scripted self-test runs. Inactive in the nineteen missions |
 
@@ -96,7 +98,7 @@ sequenceDiagram
 - `fc_mp` knows nothing of the battle. The mission fills in six small functions, such as price, ownership and run. Untouched, the gate refuses everything.
 - The hash covers the seven numbers of the snapshot, not the whole battlefield.
 
-**Limits.** Arma 2 OA does not tell a server which machine sent a variable, and it lets any client publish any global variable. The gate is therefore an honest referee, not cheat protection. The gate itself passed on a real dedicated server with a headless client and a stand-in battle. The full two-player battle and a real late join are tested offline only.
+**Limits.** Arma 2 OA does not tell a server which machine sent a variable, and it lets any client publish any global variable. The gate is therefore an honest referee, not cheat protection. The gate passed on a real dedicated server with a headless client on the same PC, and so did a short siege of two waves with a late join. A siege with two people has not been played yet.
 
 ## Pathfinding
 
