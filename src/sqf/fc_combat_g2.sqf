@@ -88,7 +88,7 @@ FC_SmokeSpan=1.5; FC_SmokeMost=2; FC_SmokeBurst=[[],[]]; FC_Clouds=[]; FC_CloudC
 FC_SmokeCloud = {
  private ["_p"];
  _p=_this;
- {[[(_p select 0)+(_x select 0),(_p select 1)+(_x select 1),0.8],[0,0,0.25],12,[3,9,12],[0.85,0.86,0.87,0.72]] call FC_Puff} forEach [[0,0],[4,-2],[-4,2]];
+ {[[(_p select 0)+(_x select 0),(_p select 1)+(_x select 1),0.8],[0,0,0.25],12,[2.4,6.5,8.5],[0.85,0.86,0.87,0.48]] call FC_Puff} forEach [[0,0],[4,-2],[-4,2]];
 };
 FC_DefensiveSmoke = {
  private ["_v","_p","_dir","_shell","_s","_now","_thrown","_native"];

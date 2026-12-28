@@ -33,7 +33,7 @@ FC_View = {
  [_dest,_height,FC_Yaw,_t] call FC_Pan;
 };
 FC_Wheel = {
- if (!FC_Proof && !FC_InScene) then {FC_Z=((FC_Z-7*(_this select 1)) max 55) min 460};
+ if (!FC_Proof && !FC_InScene) then {FC_Z=((FC_Z-10*(_this select 1)) max 45) min 260};
  true
 };
 FC_OpenCommand = {

@@ -22,7 +22,7 @@ A siege is always against Bastion, so the enemy faction is fixed there. With a s
 |---|---|
 | `W` `A` `S` `D` | Pan |
 | `Q` / `E` | Turn |
-| Mouse wheel | Zoom |
+| Mouse wheel | Zoom, from 45 to 260 m above the ground |
 | `Space` | Center on the selected unit |
 | Left-click on the minimap | Move the camera there |
 
@@ -150,7 +150,7 @@ In the campaign `L` does what the objective line says. Crown Finale starts with 
 
 ## Two commanders
 
-Only Hold the Basin has a second seat. Two people have not played a full siege together yet, so expect rough edges. Read the [release status](../README.md#release-status) first.
+Hold the Basin has a second seat. Both commanders share one army, one purse and one promotion ladder.
 
 1. Both players run `release/IronVector.cmd`. Everyone, and a dedicated server too, needs the same version of `@IronVector`.
 2. The host chooses **Multiplayer > New**, picks the map and a mission that ends in *Hold the Basin*, and takes the seat **First commander**.

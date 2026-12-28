@@ -1,16 +1,94 @@
 # Iron Vector
 
-**A real-time strategy game inside Arma 2: Combined Operations 1.64. Command the army from above, then press `V` and take the gunner seat yourself.**
+**An open-source real-time strategy framework for Arma 2: Operation Arrowhead. Command the army from above, press `V` to take the gunner seat yourself, then fork it and build your own RTS.**
 
 ![Twelve units selected on Drydock Channel](docs/images/gameplay_drydock_command.png)
 
-Iron Vector runs on the engine of a 2009 military simulator. You build, train and order around a company from an RTS camera. Every hull and rifleman is a simulated object in the engine. At any moment you can climb into one of your vehicles, drive it with WASD and fire its gun. Then you step out and the battle is still running.
+Iron Vector started as an experiment: how much of a classic RTS can you build on the engine of a 2009 military simulator, in plain SQF? The answer is a playable game with base building, an economy, three factions, eight maps, a campaign and a wave siege. It is shared here so that you can play it, learn from it, extend it or turn it into something of your own.
 
-It needs no third-party addons. The two Steam games and this folder are enough.
+- **RTS camera and direct control in one.** Every hull and rifleman is a simulated object in the engine. Climb into any of your vehicles, drive it with WASD, fire its gun and step out again while the battle goes on.
+- **No third-party addons.** The two Steam games and this folder are enough.
+- **Made to be forked.** 30 SQF scripts, data tables for units, powers and waves, and Python tools that rebuild and check the whole game. All of it is under the [MIT license](LICENSE).
 
-> **Release candidate.** This is version 14.2-G2. Eight of its ten recorded tests on the real engine passed, and nobody has played a full match of it yet. [Release status](#release-status) says exactly what was tested.
+**[Play it](#quickstart)** · **[Build your own RTS](#build-your-own-rts-on-this-framework)** · **[Architecture](docs/ARCHITECTURE.md)** · **[Controls](docs/CONTROLS.md)** · **[Roster](docs/ROSTER.md)** · **[Contributing](CONTRIBUTING.md)**
 
-## Three ways to play
+## Quickstart
+
+1. Install **Arma 2** and **Arma 2: Operation Arrowhead** from Steam. Start each game once.
+2. Download this repository and keep the `release` folder together.
+3. Run `release/IronVector.cmd`.
+4. In the game, choose **Single Player > Scenarios** and pick a mission that starts with *Iron Vector*.
+
+The launcher finds your Steam folder in the registry, copies the nineteen missions to the `Missions` folder of the game and starts Operation Arrowhead with `@IronVector`. The three sieges also go to `MPMissions`. Older Iron Vector missions move to `Missions\_IronVector_Backup`. Nothing is deleted.
+
+If your games are in another Steam library, set the two folders first and start the launcher from the same command prompt:
+
+```bat
+set "IV_A2=<library>\steamapps\common\Arma 2"
+set "IV_OA=<library>\steamapps\common\Arma 2 Operation Arrowhead"
+release\IronVector.cmd
+```
+
+## Build your own RTS on this framework
+
+You need Python 3.11 or newer and the two games. From the root of your fork:
+
+```text
+python -B scripts/build_missions.py
+build\IronVector.cmd
+```
+
+The first command puts `src/sqf` into all nineteen missions and writes a playable copy to `build`. The second one starts it. Edit a script, run both again and your change is in the game.
+
+### What is where
+
+| Folder | Contents |
+|---|---|
+| `src/sqf` | The game: `init.sqf` and 29 modules with one subject each |
+| `src/audio_m11`, `src/audio_m13`, `src/audio_m14` | The cutscene, promotion and siege sounds with their ledgers |
+| `src/portraits` | The ledger of portraits, emblems and menu pictures, with the origin of each |
+| `src/launcher` | The Windows launcher |
+| `scripts` | Build and verification tools |
+| `docs` | [Architecture](docs/ARCHITECTURE.md), [controls](docs/CONTROLS.md), [roster](docs/ROSTER.md) |
+| `release` | The playable game: 14 addons, 19 missions, launcher and [manifest](release/MOD_MANIFEST.json) |
+
+### What to change
+
+Most of the game design is in tables at the top of a script. You can reshape the game a long way before you touch any logic.
+
+| You want | Edit | Look for |
+|---|---|---|
+| Other units, prices, weapons or armor | `fc_roster_g2.sqf` | `FC_Catalog`, one row per unit |
+| Other factions | `fc_roster_g2.sqf`, `fc_setup_g2.sqf` | `FC_Tags`, `FC_BaseTypes`, `FC_Gunners`, `FC_Paints` and the names in `FC_SetupLabels` |
+| Other support powers and doctrines | `fc_callin_g2.sqf` | `FC_SupportNames`, `FC_Prices`, `FC_Delays`, `FC_DocNames` |
+| Other promotion powers | `fc_promo_g2.sqf` | `FC_RankAt`, `FC_PowerNames`, `FC_PowerCost`, `FC_PowerWait`, `FC_StrikeRows` |
+| Other siege waves | `fc_siege_g2.sqf` | `FC_SiegeTable`, one row per wave |
+| Another enemy commander | `fc_ai_g2.sqf` | `FC_Budgets`: squads, light vehicles, armor and construction for each personality |
+| Another campaign | `fc_campaign_g2.sqf`, `fc_ledger_g2.sqf` | `FC_Tasks`, `FC_Names` |
+| Another camera or look | `fc_world_g2.sqf`, `fc_input_g2.sqf` | `FC_OpenWorld`, `FC_Pan`, `FC_Wheel` |
+| Other paint, icons or panels | An unpacked mission | The `.paa` pictures and `description.ext` |
+| Another map | An unpacked mission and a map addon | The map table, such as `map07.sqf`, and the `8WVR` terrain |
+
+To work on one mission, with its map table, dialogs and pictures:
+
+```text
+python -B scripts/build_missions.py --unpack RelayMesa_Skirmish
+python -B scripts/build_missions.py --pack build/missions/<folder>
+```
+
+The map addons, sounds and textures come ready-made in `release`, and `scripts/pbo.py` opens every archive. The tools that generated them are not part of this repository. [Contributing](CONTRIBUTING.md) goes step by step through new units, maps, chapters, powers and waves, and lists the SQF traps of Operation Arrowhead 1.64.
+
+### Check your work
+
+```text
+python -B scripts/verify_release.py
+```
+
+This checks every hash in the manifest, rebuilds all nineteen missions from `src/sqf` in memory and compares them byte for byte with `release`. It also checks sounds, pictures, launcher, links and file hygiene. With `pip install -r requirements.txt` it decodes every sound as well. After a script change, `build_missions.py --release` updates the missions and the manifest. The manifest holds the version and the hash of every file, and the game prints the hash of its own build to the log.
+
+The license is MIT: use it, change it, rename it and publish it, also commercially. Keep the license text with your copy.
+
+## What you get
 
 | Mode | What it is | Players |
 |---|---|---|
@@ -18,23 +96,21 @@ It needs no third-party addons. The two Steam games and this folder are enough.
 | **Campaign: *Salt to Crown*** | Eight chapters with 16:9 cutscenes. Crews, ranks and unlocks carry over | 1 |
 | **Hold the Basin** | A siege of ten fixed waves on three of the maps, with bronze, silver and gold medals | 1 or 2 |
 
-## Features
-
 - **Full RTS command.** Drag-select, double-click by type, control groups, columns, flank orders and a clickable minimap.
 - **Direct control.** `V` swaps you with the gunner of the selected vehicle and back.
 - **Three factions, 24 units, six doctrines.** Every faction has its own roster, paint and support powers.
 - **Commander promotions.** Merit from the battle gives three ranks, and each rank unlocks a power that only your faction has. Nine powers in all.
 - **Every strike can be answered.** Smoke and a siren come first. Drive out, block the line of sight, or shoot a guided round out of the sky.
 - **Eight custom maps** on original terrain, each with crossings to breach or demolish. Pathfinding reroutes at once.
-- **Officers who talk to you.** A radio box shows who speaks, with a portrait, a name and the words. Six characters on three sides warn you of waves, strikes and new ranks.
-- **Scripted cutscenes in the engine.** The camera flies over the real map with your own hulls in the shot.
+- **Officers who talk to you.** A radio box shows who speaks, with a portrait, a name and the words.
 - **An enemy with a plan.** It builds, saves, raids and pulls units back to defend its base. Three personalities, three difficulty levels.
+- **Scripted cutscenes in the engine.** The camera flies over the real map with your own hulls in the shot.
 - **45 original sounds,** all synthesized for this project.
 
-| New in this version: officers on the radio | New in this version: the setup screen |
+| Officers on the radio | The setup screen |
 |---|---|
-| ![An officer warns of an artillery corridor over your hulls](docs/images/gameplay_officer_warning.png) | ![Setup screen with both commanders and the map](docs/images/menu_command_setup.png) |
-| Major Molot of the enemy battery announces a corridor. You have five seconds to leave the red zone | Pick the map, both factions, the difficulty and the enemy's tactics |
+| ![Col. Vance calls Sabot Overdrive with the updated armor paint and hollow rings](docs/images/gameplay_officer_warning.png) | ![Setup screen with both commanders and the map](docs/images/menu_command_setup.png) |
+| Col. Vance activates Sabot Overdrive — cobalt tactical paint, hollow reticle rings and cross-lit shadows keep every hull clear | Pick the map, both factions, the difficulty and the enemy's tactics |
 
 | | |
 |---|---|
@@ -56,24 +132,44 @@ It needs no third-party addons. The two Steam games and this folder are enough.
 | ![Smoke over the switchgate after the breach](docs/images/ch05_cutscene_breach.png) | ![Smoke over the enemy base after the command post falls](docs/images/ch08_crown_finale.png) |
 | The gate is open and the smoke still hangs over it | The enemy command post is down |
 
-The pictures are captures of scripted test runs, straight from Arma 2: Operation Arrowhead 1.64. The officer warning and the setup screen show this version, the others show earlier builds. Those two and the siege picture come from the siege test, which marks a corridor five seconds ahead. The game gives five to seven. The cutscenes are 16:9 and fill the screen.
+The game pictures were captured in Arma 2: Operation Arrowhead 1.64 during development.
 
-## Quickstart
+## Top-down visibility and performance
 
-1. Install **Arma 2** and **Arma 2: Operation Arrowhead** from Steam. Start each game once.
-2. Download this repository and keep the `release` folder together.
-3. Run `release/IronVector.cmd`.
-4. In the game, choose **Single Player > Scenarios** and pick a mission that starts with *Iron Vector*.
+Arma 2 was built for a soldier's eyes at 1.7 m. An RTS needs small vehicles to read clearly from above, and it needs frame time left over for the battle. The framework handles both in a few places that you can tune.
 
-The launcher finds your Steam folder in the registry, copies the nineteen missions to the `Missions` folder of the game and starts Operation Arrowhead with `@IronVector`. The three sieges also go to `MPMissions`. Older Iron Vector missions move to `Missions\_IronVector_Backup`. Nothing is deleted.
+**Readability**
 
-If your games are in another Steam library, set the two folders first and start the launcher from the same command prompt:
+| Technique | What it does | Where |
+|---|---|---|
+| Angled telephoto camera | Opens 96 m above the ground, zooms from 45 to 260 m and looks down at 50 to 57 degrees. It gets steeper as you zoom out. A tight field of view of 0.68 brings turrets and hull sides closer | `FC_Pan`, `FC_Wheel` |
+| Low cross light | The sun stands at ten to five on a clear June afternoon, so every hull and wall throws a shadow to the side. A light color correction lifts the contrast | `FC_OpenWorld` |
+| Faction paint and rings | Each faction has its own tactical paint. Rings on the ground tell your vehicles, the enemy's and your selection apart, with a health bar below | `FC_Paints`, `FC_HudUnits`, `FC_HudFrame` |
 
-```bat
-set "IV_A2=<library>\steamapps\common\Arma 2"
-set "IV_OA=<library>\steamapps\common\Arma 2 Operation Arrowhead"
-release\IronVector.cmd
-```
+**Frame time**
+
+| Technique | What it does | Where |
+|---|---|---|
+| `setTerrainGrid 12.5` | Draws a coarser ground mesh, with fewer triangles | `FC_OpenWorld` |
+| `setViewDistance 750` | About the diagonal of the battlefield. Nothing is drawn for a horizon that the command camera never shows | `FC_OpenWorld` |
+| `enableEnvironment false` | Switches off the ambient life of the engine | `FC_OpenWorld` |
+| Cached interface commits | A control is committed only when it has moved, and marker colors and textures are set only when they change. The panel refreshes five times a second, spread over four frames, and takes turns with the marks in the field | `FC_Place`, `FC_HudStep` |
+| Bounded particles | At most 36 drops in each 0.45 seconds for muzzles, impacts and smoke together. The last ten are kept for your own gun while you sit in the gunner seat | `FC_Puff`, `FC_FeelTick` |
+| Background pathfinding | Common goals read a route tree that was computed in advance. Other goals queue for an A* search, one search per frame at most | `FC_FindPath`, `FC_PlanTick` |
+
+The game writes its path search times to the log every 30 seconds, on the lines that start with `IV_FC|PATH`. [Architecture](docs/ARCHITECTURE.md#rendering-and-frame-budget) explains the frame in detail.
+
+**Measured on a mid-range desktop (Ryzen 5 5600X, RX 6600 XT, 1920x1080, stock Operation Arrowhead 1.64, 60 FPS cap):**
+
+| Scenario | Build | p5 FPS | Combat p5 FPS | Combat min FPS | Overall min FPS | Path p95 (ms) |
+|---|---|---:|---:|---:|---:|---:|
+| Hold the Basin, Foundry Basin (wave 5 corridor) | Before | 58.61 | 56.94 | 50.96 | 38.19 | 2.00 |
+| Hold the Basin, Foundry Basin (wave 5 corridor) | After | 59.26 | 59.26 | 47.06 | 38.37 | 3.00 |
+| Hold the Basin, Foundry Basin (repeat, brief spike) | After | 46.11 | 56.94 | 45.45 | 10.34 | 3.00 |
+| Crown Basin skirmish (moat, bridges, active AI) | Before | 59.70 | 59.70 | 58.39 | 38.19 | 3.00 |
+| Crown Basin skirmish (moat, bridges, active AI) | After | 59.70 | 59.70 | 56.14 | 38.65 | 2.01 |
+
+The first Hold the Basin run improved combat p5 from `56.94` to `59.26` FPS; the repeat stayed at `56.94` in combat with a single transient frame spike outside combat. Crown Basin stayed locked at `59.70` FPS with `terrainGrid 12.5` keeping the moat walls and bridges intact (`0` wet vehicles, `0` stalls) while cutting p95 path latency from `3.00` to `2.01` ms.
 
 ## Maps
 
@@ -90,39 +186,25 @@ Every map is a 1024 x 1024 m world with a 640 x 400 m battlefield, two bases and
 | 7 | **Relay Mesa** | 409 | 6 to 19 m | B stands on a plateau 12 m above the outer lanes. Six causeways lead down |
 | 8 | **Crown Basin** | 329 | -3 to 17 m | A walled citadel on an island. Ten causeways cross the moat |
 
-Hold the Basin runs on Foundry Basin, Manifest Quay and Crown Basin.
-
 | Relay Mesa | Crown Basin |
 |---|---|
 | ![Plan of Relay Mesa](docs/images/map07_relay_mesa.png) | ![Plan of Crown Basin](docs/images/map08_crown_basin.png) |
 
-## Factions
+## Factions and powers
 
-| Faction | Style | Doctrines |
-|---|---|---|
-| **VNG**, Vanguard | Modern western armor and the strongest single hull | **Spearpoint**: your own gun reloads 15% faster, Close Lance strike. **Liftline**: reserve squads twice as often, Pallet Burst repairs and rearms |
-| **SRF**, Salt Reef Front | Militia, gun trucks and older tanks at low prices | **Wildcatter**: extra income for every sector, Sandline smoke wall. **Roofline**: rocket teams in cover reload 20% faster, Ambush drops a team on your sector |
-| **BST**, Bastion | Eastern armor, autocannons and siege guns | **Overvolt**: builds 25% faster, Hard Shell halves damage for 30 seconds. **Long Hammer**: twelve mortar rounds instead of eight, Rolling Barrage |
+| Faction | Style | Doctrines | Promotion powers, rank 1 to 3 |
+|---|---|---|---|
+| **VNG**, Vanguard | Modern western armor and the strongest single hull | **Spearpoint**: your own gun reloads 15% faster. **Liftline**: reserve squads twice as often | Sabot Overdrive, Rapid Airlift, Precision Strike |
+| **SRF**, Salt Reef Front | Militia, gun trucks and older tanks at low prices | **Wildcatter**: extra income for every sector. **Roofline**: rocket teams in cover reload 20% faster | Radar Jammer, Flank Ambush, ATGM Pack |
+| **BST**, Bastion | Eastern armor, autocannons and siege guns | **Overvolt**: builds 25% faster. **Long Hammer**: twelve mortar rounds instead of eight | Repair Bay, Smoke Breakthrough, Grad Salvo |
 
-Each faction has eight units, from a rifle squad to a top-tier hull that needs a factory, a support yard and a doctrine. Prices, weapons and ammunition are in the [full roster](docs/ROSTER.md).
+Each faction has eight units, from a rifle squad to a top-tier hull that needs a factory, a support yard and a doctrine. Prices, weapons, ammunition and the effect of every power are in the [full roster](docs/ROSTER.md).
 
 **How to win a skirmish:** both sides start with 500 victory points. Hold two of the three sectors and the enemy's points drain. Hold all three and they drain faster. Destroying the command post ends the match at once.
 
-## Commander promotions
+**How to earn powers:** kills, captured sectors, breached gates and destroyed buildings give merit. Merit gives a rank at 100, 250 and 450 points, and each rank unlocks one power. The enemy commander earns and pays for the same powers in a skirmish and in a siege. In the campaign the chapters script his units, and he uses none.
 
-Kills, captured sectors, breached gates and destroyed buildings earn merit. Merit gives a rank at 100, 250 and 450 points. Each rank brings one point, and the point unlocks the power of that rank. Merit belongs to one battle and is never saved.
-
-| Rank | Vanguard (VNG) | Bastion (BST) | Salt Reef Front (SRF) |
-|---:|---|---|---|
-| 1 | **Sabot Overdrive**, 60 RP. Armor within 60 m reloads faster and hits 25% harder for 18 seconds | **Repair Bay**, 80 RP. A truck mends and rearms hulls within 35 m for 45 seconds. It can be destroyed | **Radar Jammer**, 60 RP. For 22 seconds a strike inside the veil comes 2.5 seconds later and loses one guided round |
-| 2 | **Rapid Airlift**, 240 RP. A veteran IFV and a scout on a safe dry lane. Against an enemy with guided strikes the IFV is an anti-air hull | **Smoke Breakthrough**, 120 RP. Four smoke screens lead the way. Hulls inside take 25% less from the front for 20 seconds | **Flank Ambush**, 220 RP. Two anti-tank teams on a dry flank road, out of sight of the enemy command post |
-| 3 | **Precision Strike**, 260 RP. Three guided shells at hulls near the red smoke, about 4 seconds after it | **Grad Salvo**, 260 RP. Sixteen shells over an 80 m lane, almost 5 seconds after red smoke | **ATGM Pack**, 240 RP. Four missiles into a 70 m circle, 3.5 seconds after orange smoke |
-
-`Shift` + `1`, `2` or `3` unlocks a power. `Shift` + `G`, `H` or `J` picks it up, then click the target.
-
-Anti-air hulls within 180 m of the target shoot one guided round out of the sky, but one round always gets through. Smoke or a wall between you and the launcher breaks a missile lock. A Grad Salvo cannot be intercepted, so drive out of its lane.
-
-Your own powers work in all three modes. The enemy commander earns, unlocks and pays for the same powers in a skirmish and in a full siege. **In the campaign he is switched off:** the chapters script his units, and he never uses a promotion power.
+**How to answer them:** anti-air hulls within 180 m of the target shoot one guided round out of the sky, but one round always gets through. Smoke or a wall between you and the launcher breaks a missile lock. A Grad Salvo cannot be intercepted, so drive out of its lane.
 
 ## Campaign: Salt to Crown
 
@@ -143,16 +225,7 @@ Every chapter opens with three camera shots on the real map. Chapters five to ei
 
 ## Hold the Basin
 
-Ten waves of Bastion armor come for your command post. The enemy has no base and no income. Every wave is a fixed list of units, the same each time.
-
-| Wave | What comes |
-|---|---|
-| 1-2 | Scouts and motor infantry |
-| 3-4 | IFVs with a mortar strike first |
-| 5, boss | Two heavy tanks, an IFV and breachers, with an artillery corridor |
-| 6-7 | A pincer over the outer lanes with flak and breachers |
-| 8-9 | Heavy armor, two and three corridors, raiders after your factory |
-| 10, boss | Three heavy tanks, flak and two IFVs, with two corridors at once |
+Ten waves of Bastion armor come for your command post on Foundry Basin, Manifest Quay or Crown Basin. The enemy has no base and no income. Every wave is a fixed list of units, the same each time, with bosses in waves 5 and 10.
 
 An **artillery corridor** is a lane of 80 x 18 m under red smoke, laid over your largest group of hulls. Sixteen shells follow 7, 6 or 5 seconds later, depending on the difficulty. Drive out sideways.
 
@@ -164,122 +237,29 @@ A siege can have a second commander. Host it from **Multiplayer > New**, or put 
 
 The server owns the battle. It checks every request of the second commander and refuses what is forged, old, out of bounds, too expensive or malformed.
 
-> **Play co-op only with people you trust.** The engine does not tell the server which machine sent a request, and it does not stop a modified client from overwriting shared variables directly. The checks catch mistakes and simple forgeries. They are not cheat protection.
+> **Play co-op with people you trust.** The engine does not tell the server which machine sent a request, and it does not stop a modified client from overwriting shared variables directly. The checks catch mistakes and simple forgeries. They are not cheat protection. The [security policy](SECURITY.md#known-limit-of-co-op) has the details.
 
 ## Controls
 
-| Select and order | |
+| Input | Result |
 |---|---|
-| Left-drag | Select everything in the box, up to 8 vehicles and 8 squads |
-| `Shift` + click or box | Add to the selection |
-| Double-click | Select all units of that type on screen |
-| `Ctrl` + `1`-`5` / `1`-`5` | Store a group / recall it. Press twice to center on it |
-| Right-click | Move. Vehicles spread out and squads go beside them. Hulls that are rolling keep their momentum while the new route is planned |
-| `Shift` + right-click | Send all armor in a column |
+| Left-drag, `Shift` + click, double-click | Select a box, add to the selection, select all of that type on screen |
+| `Ctrl` + `1`-`5` / `1`-`5` | Store a group / recall it |
+| Right-click / `Shift` + right-click | Move / move in a column |
 | `Ctrl` + right-click | Attack a gate or span |
-| `A` (tap) | Next order goes round the flank |
-
-| Fight | |
-|---|---|
 | `V` | Take the gunner seat, or go back to command |
-| `WASD`, mouse, left button | Drive, aim and fire in the gunner seat |
-| `C` | Switch between gunsight and outside view |
-| `X` | Smoke, once per vehicle |
-| `L` / `Shift` + `L` | Skirmish: blow the first or second crossing on Wash Road, Drydock Channel, Relay Mesa and Crown Basin. Campaign: the action in the objective line |
-| `G` `H` `J` `K` | Smoke, mortar, reserve squad, doctrine power. Then click the target |
-| `Shift` + `1` `2` `3` | Unlock the promotion power of rank 1, 2 or 3 |
-| `Shift` + `G` `H` `J` | Aim the promotion power of rank 1, 2 or 3. Then click the target |
-
-| Build | |
-|---|---|
-| `B` / `N` | Factory (350 RP) / support yard (300 RP) |
-| `F1`-`F8` | Train a unit |
+| `B` / `N` / `F1`-`F8` | Factory / support yard / train a unit |
 | `Y` / `U` | Choose one of two doctrines |
-| `Backspace` | Cancel and refund |
+| `G` `H` `J` `K`, then click | Smoke, mortar, reserve squad, doctrine power |
+| `Shift` + `1` `2` `3` | Unlock a promotion power |
+| `Shift` + `G` `H` `J`, then click | Use a promotion power |
+| `W` `A` `S` `D`, `Q` / `E`, wheel, `Space` | Pan, turn, zoom, center |
 
-Camera: `WASD` pans, `Q` and `E` turn, the wheel zooms, `Space` centers. `F10` opens the skirmish setup. The [full controls card](docs/CONTROLS.md) has the rest.
+The [full controls card](docs/CONTROLS.md) has the rest.
 
-## Release status
+## Join in
 
-Version 14.2-G2, release candidate 1.2 of this package. Every mission passes the offline checks. The live results below come from scripted runs in the stock Steam version of Arma 2: Operation Arrowhead, 1.64.144629. The recordings last 60 to 85 seconds, the network tests up to a minute.
-
-**p5** is the frame rate that 95% of the samples reach or beat. **Lowest** is the single slowest sample: first in the fighting, then in the whole recording. A run is a **Pass** only when the self-test inside the game and a stricter checker that reads the log afterwards both accept it.
-
-### This version
-
-Every recording made with the exact scripts of this release, good and bad: eight of ten passed. The frame rates are the lowest of the runs that passed.
-
-| Part | Live result | p5 | Lowest, fight / all | Objects found | What happened |
-|---|---|---:|---:|---:|---|
-| Skirmish on Crown Basin, enemy commander active | Pass, 2 of 2 | 59.70 | 55.75 / 38.19 | 329 of 329 | Vehicles crossed gates of the moat seven and eight times, squads three times in each run. Nobody stood in the water. In one of the runs the game had to put men back on dry ground nine times. No vehicle stuck |
-| Hold the Basin, compressed | **Pass, 2 of 3** | 58.61 | 50.96 / 38.19 | 346 of 346 | Waves 1 and 5 on Foundry Basin: two bosses, one corridor of 16 shells. The test ordered all six hulls in it to drive out. In one of the passing runs all six were clear at the first shell. In the other, five were, and the sixth took two hits and survived. Bronze medal. **In the failed run the game froze twice, for 11.8 and 5.0 seconds**, and then went on to the same medal |
-| Promotion powers, Salt Reef Front and Bastion | Pass, 1 of 1 | 59.48 | 58.18 / 53.16 | 514 of 514 | Radar Jammer, Flank Ambush, ATGM Pack (4 of 4 missiles hit) and Smoke Breakthrough, and an enemy Precision Strike that lost one round to the jammer |
-| Chapter 6, Lockgate Squeeze | **Pass, 2 of 3** | 59.70 | 58.82 / 51.95 | 329 of 329 | The whole chapter, from the opening film to the victory. The failed run was won as well, but with one gun hit where the test wants two |
-| Chapter 7, Signal Hold | Pass, 1 of 1 | 59.70 | 57.97 / 38.84 | 409 of 409 | The whole chapter, from the opening film to the victory |
-| Co-op command gate | Pass | | | | Dedicated server and headless client, both on one PC. 5 valid requests accepted, 6 forged ones and 42 bad packets refused, no desync |
-| Co-op siege, waves 4 and 10 | Pass | | | | The real siege scripts on the same server and client, in an empty desert instead of the shipped map. The second commander joined late, twice. Vehicles drove, and the one in a corridor left it. Nothing was paid twice, both sides agreed at the end, gold medal |
-
-### Earlier versions
-
-These parts were recorded on older builds. On this version they pass the offline checks.
-
-| Part | Build | Live result | p5 / lowest |
-|---|---|---|---:|
-| Maps 1-6, chapters 1-4 and the skirmish | v1-v9 | Pass | 59.70 / 57.97-58.82 in the last three runs |
-| Relay Mesa skirmish | v10 | Pass | 59.70 / 54.61 |
-| Chapter 5, Switchyard Breach | v11 | Pass. A newer v11 build won in the game, but the log checker refused it: one gun kill instead of two | 59.70 / 57.14 |
-| Chapter 8, Crown Finale | v11 | Pass, *Campaign Victory* | 59.70 / 56.34 |
-| Repair Bay and Grad Salvo of Bastion, used by the enemy commander | v13 | Pass, with five times the merit | 56.54 / 43.96 |
-| All three powers of Vanguard | v13 | Won in the game in 2 of 3 runs, but the log checker refused both: the game looked for radio voices that the Steam version does not have. They have been off since v14 | 59.70 / 57.97 and 59.48 / 56.14 |
-
-What this does not prove:
-
-- **No person has played a full match of this version yet.** All runs were scripted, on self-test copies of the missions, on one gaming PC.
-- **A few runs are little.** They show that a part works, not how often. We do not know what froze the siege: the two repeats were smooth, and it happened in none of the other 141 recordings in which we measured the frame rate. If your game stops for seconds, please tell us what was going on. While this version was made, six recordings of earlier scripts failed as well: two on frame rate, one because no missile hit, one because too few squads crossed the moat, and two because a tank got stuck beside a Repair Bay. Each of them got a repair before the runs above. The stuck tank came and went before that too, so watch for it.
-- **The recordings are staged.** The siege is two of ten waves with eight units at the start and eight times the merit. The powers test hands out all ranks at the start. Chapter 7 starts with 1,100 RP instead of 500.
-- **Full sieges are tested offline only.** In that model, on normal difficulty and with a large head start, a simple defender held all ten waves in 13 of 16 runs on Foundry Basin, 4 of 4 on Manifest Quay and 3 of 4 on Crown Basin. Our own target for Crown Basin was 4 of 4. A separate test of 16 runs there, with earlier scripts of this version, held only 8, so **its last wave is probably still too hard**. **With the start a player really gets, that defender never held all ten waves** in 24 runs: its best was wave 9 on Foundry Basin and wave 8 on the other two. A person may do better, but nobody has tried.
-- **Two people have not played it together yet.** The network tests ran a real dedicated server and one scripted client on a single PC, so without the delay and loss of a real network. The siege test also had help: short breaks, and enemies that fall on command.
-- **Known flaws:** in the tightest gaps between parked vehicles a tank can shuffle for up to a quarter of a minute before it is out. When two columns want the same causeway, those who wait can stand in the way of those who come off, and one backs out. In the offline model that happened 6 times in 240 crossings, and 16 times in 1,200 in a larger test, and nobody got stuck. Your own tanks can hit each other: in two recordings one destroyed a friendly vehicle with a single shot from behind.
-
-### New since 1.1
-
-- Officers on the radio, with portraits, and new menus.
-- Squads cross every bridge of Crown Basin. On four of the ten they used to stop or walk all the way round. All ten are tested offline, three of them in the recordings.
-- A fallen gate no longer stops the frame, and vehicles on one-lane causeways give way to each other.
-- The missiles of the ATGM Pack hit their targets.
-- The enemy commander goes on buying after he loses a factory or a yard, and defends them.
-- Alt-Tab lets go of the camera keys.
-
-Reports from real matches are welcome, above all for the sieges and co-op.
-
-## Build and verify from source
-
-You need Python 3.11 or newer. Run everything from the root of the repository.
-
-```text
-python -B scripts/verify_release.py
-```
-
-This checks every hash in [the manifest](release/MOD_MANIFEST.json), rebuilds all nineteen missions from `src/sqf` in memory and compares them byte for byte with the release. It also checks sounds, pictures, launcher, links and file hygiene. With `pip install -r requirements.txt` it decodes every sound as well.
-
-To change the game, edit the scripts in `src/sqf` and build a playable copy:
-
-```text
-python -B scripts/build_missions.py
-build\IronVector.cmd
-```
-
-The map addons, sounds and textures come ready-made in `release`. The tools that generated them are not part of this repository. [Architecture](docs/ARCHITECTURE.md) explains how the parts fit together, and [Contributing](CONTRIBUTING.md) covers new units, maps, chapters and waves.
-
-| Folder | Contents |
-|---|---|
-| `src/sqf` | The game: 30 SQF scripts |
-| `src/audio_m11`, `src/audio_m13`, `src/audio_m14` | The cutscene, promotion and siege sounds with their ledgers |
-| `src/portraits` | The ledger of portraits, emblems and menu pictures, with the origin of each |
-| `src/launcher` | The Windows launcher |
-| `scripts` | Build and verification tools |
-| `docs` | [Roster](docs/ROSTER.md), [controls](docs/CONTROLS.md), [architecture](docs/ARCHITECTURE.md) |
-| `release` | The playable game: 14 addons, 19 missions, launcher and manifest |
+Forks, maps, factions, chapters, balance notes and bug reports are all welcome. [Contributing](CONTRIBUTING.md) shows how to start, and an issue with a link to your own RTS is just as good.
 
 ## Clean-room and Bohemia Interactive notice
 

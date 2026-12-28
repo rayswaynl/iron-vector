@@ -62,8 +62,8 @@ FC_StopActor = {
 };
 FC_OpenWorld = {
  enableSaving [false,false]; enableRadio false; showRadio false; showHUD false;
- setDate FC_Date; 0 setOvercast FC_Cloud; 0 setFog 0;
- setViewDistance 1200; setTerrainGrid 3.125;
+ setDate [2012,6,15,16,50]; FC_Cloud=0; 0 setOvercast 0; 0 setFog 0; 0 setRain 0;
+ setViewDistance 750; setTerrainGrid 12.5; enableEnvironment false;
  createCenter east;
  west setFriend [east,0]; east setFriend [west,0];
  if (!FC_Head) then {player hideObject true; player setCaptive true};
@@ -71,6 +71,13 @@ FC_OpenWorld = {
  FC_Floor=getTerrainHeightASL FC_Focus;
  FC_Z=490; FC_Cam=objNull;
  if (FC_Head) exitWith {};
+ if (!isNil "FC_ColorFx" && {FC_ColorFx>=0}) then {ppEffectDestroy FC_ColorFx};
+ FC_ColorFx=ppEffectCreate ["ColorCorrections",1500];
+ if (FC_ColorFx>=0) then {
+  FC_ColorFx ppEffectEnable true;
+  FC_ColorFx ppEffectAdjust [0.98,1.14,-0.01,[0,0,0,0],[1,1,1,1.18],[0.299,0.587,0.114,0]];
+  FC_ColorFx ppEffectCommit 0;
+ };
  FC_Cam="camera" camCreate [FC_Focus select 0,FC_Focus select 1,FC_Z];
  if (isNull FC_Cam) exitWith {FC_Error="camera"};
  FC_Cam cameraEffect ["INTERNAL","BACK"]; FC_Cam camCommand "manual off";
@@ -80,7 +87,7 @@ FC_OpenWorld = {
 // [focus ATL, lift, azimuth, dt]. Smooth in ASL then compensate for the
 // terrain under the eye when handing coordinates back to camSetPos.
 FC_Pan = {
- private ["_to","_height","_az","_dt","_x0","_y0","_t","_range","_eye","_floor"];
+ private ["_to","_height","_az","_dt","_x0","_y0","_t","_tilt","_range","_eye","_floor"];
  if (FC_Head) exitWith {};
  _to=_this select 0; _height=_this select 1; _az=_this select 2; _dt=_this select 3;
  _x0=FC_Grid select 0; _y0=FC_Grid select 1;
@@ -90,12 +97,13 @@ FC_Pan = {
  _floor=getTerrainHeightASL FC_Focus;
  FC_Floor=FC_Floor+(_floor-FC_Floor)*(1 min (1.7*_dt));
  FC_Z=FC_Z+(_height-FC_Z)*(1 min (1.45*_dt));
- _range=FC_Z*0.63;
+ _tilt=0.84-((0.001*((FC_Z-70) max 0)) min 0.22);
+ _range=FC_Z*_tilt;
  _eye=[(FC_Focus select 0)-_range*sin _az,(FC_Focus select 1)-_range*cos _az,0];
  _eye set [2,FC_Z+FC_Floor-(getTerrainHeightASL _eye)];
  FC_Cam camSetPos _eye;
  FC_Cam camSetTarget [FC_Focus select 0,FC_Focus select 1,FC_Floor-_floor+1];
- FC_Cam camSetFov 0.82;
+ FC_Cam camSetFov 0.68;
  FC_Cam camCommit 0;
 };
 

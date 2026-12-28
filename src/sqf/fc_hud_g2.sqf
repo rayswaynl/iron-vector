@@ -23,7 +23,7 @@ FC_Place = {
  private ["_control","_a","_b"];
  _control=_this select 0;
  _a=ctrlPosition _control; _b=_this select 1;
- if (abs ((_a select 0)-(_b select 0))<0.00001 && abs ((_a select 1)-(_b select 1))<0.00001 && abs ((_a select 2)-(_b select 2))<0.00001 && abs ((_a select 3)-(_b select 3))<0.00001) exitWith {};
+ if (abs ((_a select 0)-(_b select 0))<0.0005 && abs ((_a select 1)-(_b select 1))<0.0005 && abs ((_a select 2)-(_b select 2))<0.0005 && abs ((_a select 3)-(_b select 3))<0.0005) exitWith {};
  _control ctrlSetPosition (_this select 1);
  _control ctrlCommit 0;
 };
@@ -44,19 +44,42 @@ FC_Bar = {
  [_ctrl,_rect] call FC_Place;
 };
 
+// Cache palette indices, since OA cannot compare two color arrays with ==.
+FC_HudFill = {
+ private ["_id","_tone"];
+ _id=_this select 1; _tone=_this select 2;
+ if ((FC_HudBg select _id)==_tone) exitWith {};
+ (_this select 0) ctrlSetBackgroundColor (FC_HudPalette select _tone);
+ FC_HudBg set [_id,_tone];
+};
+FC_HudInk = {
+ private ["_id","_tone"];
+ _id=_this select 1; _tone=_this select 2;
+ if ((FC_HudFg select _id)==_tone) exitWith {};
+ (_this select 0) ctrlSetTextColor (FC_HudPalette select _tone);
+ FC_HudFg set [_id,_tone];
+};
+FC_HudText = {
+ private ["_id","_text"];
+ _id=_this select 1; _text=_this select 2;
+ if ((FC_HudLabels select _id)==_text) exitWith {};
+ (_this select 0) ctrlSetText _text;
+ FC_HudLabels set [_id,_text];
+};
+
 // North up. Use the same map inset and arena bounds as the baked texture.
 FC_Blip = {
  disableSerialization;
- private ["_disp","_ctrl","_p","_n","_u","_v","_w","_h","_x0","_y0"];
+ private ["_disp","_ctrl","_id","_p","_n","_u","_v","_w","_h","_x0","_y0"];
  _disp=uiNamespace getVariable "FC_HudDisplay";
- _ctrl=_disp displayCtrl (300+(_this select 0));
+ _id=300+(_this select 0); _ctrl=_disp displayCtrl _id;
  _p=_this select 1; _n=_this select 2;
  _u=((_p select 0)-(FC_MapBounds select 0))/((FC_MapBounds select 2)-(FC_MapBounds select 0));
  _v=((FC_MapBounds select 3)-(_p select 1))/((FC_MapBounds select 3)-(FC_MapBounds select 1));
  _w=(_n*FC_PixelX) min (FC_MapW*0.06); _h=(_n*FC_PixelY) min (FC_MapH*0.06);
  _x0=FC_MapX+FC_MapW*((_u max 0) min 1);
  _y0=FC_MapY+FC_MapH*((_v max 0) min 1);
- _ctrl ctrlSetBackgroundColor (_this select 3);
+ [_ctrl,_id,_this select 3] call FC_HudFill;
  [_ctrl,[_x0-_w/2,_y0-_h/2,_w,_h]] call FC_Place;
 };
 
@@ -86,6 +109,11 @@ FC_HudOpen = {
  [1,0] call FC_CommsFade;
  _disp=uiNamespace getVariable "FC_HudDisplay";
  if (isNull _disp) exitWith {FC_Error="HUD display"};
+ // 0..2 are the side colors, 3 gold, 4 white, 5..7 their dark sector plates.
+ FC_HudPalette=FC_Colors+[FC_Gold,[1,1,1,1]];
+ {FC_HudPalette set [count FC_HudPalette,[(_x select 0)*0.52,(_x select 1)*0.52,(_x select 2)*0.52,1]]} forEach FC_Colors;
+ FC_HudBg=[]; FC_HudFg=[]; FC_HudLabels=[];
+ {FC_HudBg set [_x,-1]; FC_HudFg set [_x,-1]; FC_HudLabels set [_x,""]} forEach FC_CommandIds;
  _res=getResolution;
  FC_PixelX=safeZoneW/(_res select 0); FC_PixelY=safeZoneH/(_res select 1);
  FC_Rect=[];
@@ -102,9 +130,8 @@ FC_HudOpen = {
  FC_MapW=(_rect select 2)*(FC_MapRect select 2)/256;
  FC_MapH=(_rect select 3)*(FC_MapRect select 3)/256;
  FC_RingW=FC_Rect select 400 select 2; FC_RingH=FC_Rect select 400 select 3;
- FC_HpW=FC_Rect select 500 select 2; FC_HpH=(FC_Rect select 500 select 3) min (3*FC_PixelY);
- FC_PipW=(FC_Rect select 520 select 2) min (5*FC_PixelX);
- FC_PipH=(FC_Rect select 520 select 3) min (5*FC_PixelY);
+ FC_HpW=FC_Rect select 500 select 2; FC_HpH=FC_Rect select 500 select 3;
+ FC_PipW=FC_Rect select 520 select 2; FC_PipH=FC_Rect select 520 select 3;
  FC_SecW=FC_Rect select 430 select 2; FC_SecH=FC_Rect select 430 select 3;
  // Showcase input lights the command keys without overriding battle orders.
  FC_Pressed=-1; FC_ReleaseAt=0;
@@ -132,34 +159,38 @@ FC_HudHead = {
  _disp=uiNamespace getVariable "FC_HudDisplay";
  if (isNull _disp) exitWith {FC_Error="HUD unloaded"};
  _secs=floor _this;
- (_disp displayCtrl 114) ctrlSetText format ["%1:%2",(floor (_secs/60)) call FC_TwoDigits,(_secs mod 60) call FC_TwoDigits];
+ [_disp displayCtrl 114,114,format ["%1:%2",(floor (_secs/60)) call FC_TwoDigits,(_secs mod 60) call FC_TwoDigits]] call FC_HudText;
  for "_i" from 0 to 1 do {
   _vp=FC_VP select _i;
-  (_disp displayCtrl (112+_i)) ctrlSetText str (ceil _vp);
+  [_disp displayCtrl (112+_i),112+_i,str (ceil _vp)] call FC_HudText;
   [110+_i,_vp/500] call FC_Bar;
  };
  FC_HudRows=[]; FC_HudHealth=[];
  for "_i" from 0 to 2 do {
   _sector=FC_Sectors select _i; _state=_sector select 3;
-  _owner=FC_Colors select (if ((_state select 0)<0) then {2} else {_state select 0});
-  _by=FC_Colors select ((_state select 1) max 0);
-  _color=if (_state select 3) then {FC_Gold} else {_owner};
-  (_disp displayCtrl (120+_i)) ctrlSetBackgroundColor [(_owner select 0)*0.52,(_owner select 1)*0.52,(_owner select 2)*0.52,1];
-  (_disp displayCtrl (140+_i)) ctrlSetTextColor (if (_state select 3) then {FC_Gold} else {[1,1,1,1]});
-  (_disp displayCtrl (130+_i)) ctrlSetBackgroundColor _by;
+  _owner=if ((_state select 0)<0) then {2} else {_state select 0};
+  _by=(_state select 1) max 0;
+  _color=if (_state select 3) then {3} else {_owner};
+  [_disp displayCtrl (120+_i),120+_i,5+_owner] call FC_HudFill;
+  [_disp displayCtrl (140+_i),140+_i,if (_state select 3) then {3} else {4}] call FC_HudInk;
+  [_disp displayCtrl (130+_i),130+_i,_by] call FC_HudFill;
   [130+_i,(_state select 2)/11] call FC_Bar;
   _p=+(_sector select 1); _p set [2,0.15];
   [32+_i,_p,7,_owner] call FC_Blip;
   _ctrl=_disp displayCtrl (430+_i);
-  _ctrl ctrlSetTextColor _color;
+  [_ctrl,430+_i,_color] call FC_HudInk;
   FC_HudRows set [count FC_HudRows,[_p,_ctrl,2]];
  };
 };
 // The units of a range of slots: health, dot on the map, ring and bar in the field.
 FC_HudUnits = {
  disableSerialization;
- private ["_disp","_unit","_members","_team","_hp","_ctrl","_bar","_color","_tex","_active","_selected"];
+ private ["_disp","_unit","_members","_team","_hp","_ctrl","_bar","_tex","_active","_selected","_positions","_p","_q","_dx","_dy","_shift"];
  _disp=uiNamespace getVariable "FC_HudDisplay";
+ if ((_this select 0)<16) then {
+  _positions=[];
+  {_positions set [count _positions,if (isNull _x) then {[]} else {getPosATL _x}]} forEach FC_HullUnits;
+ };
  for "_i" from (_this select 0) to (_this select 1) do {
   _hp=0; _unit=objNull;
   if (_i<16) then {
@@ -180,31 +211,34 @@ FC_HudUnits = {
   _selected=_i in FC_Selection || {_i==FC_Selected};
   if (!_active) then {[_disp displayCtrl (300+_i),[0,0,0,0]] call FC_Place};
   if (_active) then {
-   _team=_unit getVariable ["fcSide",0]; _color=FC_Colors select _team;
-   [_i,getPosATL _unit,if (_i<16) then {5} else {3},_color] call FC_Blip;
+   _team=_unit getVariable ["fcSide",0];
+   _p=if (_i<16) then {_positions select _i} else {getPosATL _unit};
+   [_i,_p,if (_i<16) then {5} else {3},_team] call FC_Blip;
   };
   if (_i<16) then {
    _ctrl=_disp displayCtrl (400+_i); _bar=_disp displayCtrl (500+_i);
    if (!_active) then {[_ctrl,[0,0,0,0]] call FC_Place; [_bar,[0,0,0,0]] call FC_Place};
    if (_active) then {
     _tex=if (_selected) then {"tex_ring_sel.paa"} else {["tex_ring_vng.paa","tex_ring_bst.paa"] select _team};
-    if (ctrlText _ctrl!=_tex) then {_ctrl ctrlSetText _tex};
-    _bar ctrlSetBackgroundColor (if (_selected) then {FC_Gold} else {_color});
-    private ["_shift"];
+    [_ctrl,400+_i,_tex] call FC_HudText;
+    [_bar,500+_i,if (_selected) then {3} else {_team}] call FC_HudFill;
     _shift=0;
     for "_j" from (8*_team) to (8*_team+7) do {
-     if (_j!=_i && {!isNull (FC_HullUnits select _j)} && {_unit distance (FC_HullUnits select _j)<10}) exitWith {
-      _shift=if (_j<_i) then {0.32} else {-0.32};
+     _q=_positions select _j;
+     if (_j!=_i && {count _q>0}) then {
+      _dx=(_p select 0)-(_q select 0); _dy=(_p select 1)-(_q select 1);
+      if (_dx*_dx+_dy*_dy<100) then {_shift=if (_j<_i) then {0.32} else {-0.32}};
      };
+     if (_shift!=0) exitWith {};
     };
-    FC_HudRows set [count FC_HudRows,[_unit,_ctrl,0,_bar,_hp,_shift]];
+    FC_HudRows set [count FC_HudRows,[_unit,_ctrl,0,_bar,_hp,_shift,_selected]];
    };
   } else {
    if (_i<24) then {
     _ctrl=_disp displayCtrl (504+_i);
     if (!_active) then {[_ctrl,[0,0,0,0]] call FC_Place};
     if (_active) then {
-     _ctrl ctrlSetBackgroundColor (if (_selected) then {FC_Gold} else {FC_Blue});
+     [_ctrl,504+_i,if (_selected) then {3} else {0}] call FC_HudFill;
      FC_HudRows set [count FC_HudRows,[_unit,_ctrl,1]];
     };
    };
@@ -305,8 +339,11 @@ FC_HudFrame = {
   } else {
    if (_kind==0) then {
     _rings=_rings+1; _u=_u+(_x select 5)*FC_RingW;
-    _r=((2.2/((_cam distance _p) max 1)) max 0.022) min 0.058;
-    _w=FC_RingW min (2*_r); _h=FC_RingH min (2.12*_r);
+    _w=FC_RingW; _h=FC_RingH;
+    if (!(_x select 6) && FC_Z>96) then {
+     _r=((3.2/((_cam distance _p) max 1)) max 0.028) min 0.058;
+     _w=FC_RingW min (2*_r); _h=FC_RingH min (2.12*_r);
+    };
     _bar=_x select 3; _hp=_x select 4;
     [_bar,[_u-FC_HpW/2,_v+_h*0.52,FC_HpW*_hp,FC_HpH]] call FC_Place;
    } else {

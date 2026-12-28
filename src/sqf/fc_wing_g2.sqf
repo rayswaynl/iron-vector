@@ -210,7 +210,7 @@ FC_WingFrame = {
   if (_now>=FC_NextHud || FC_HudPart>0) then {(FC_WingClock+_now-FC_WingSeen) call FC_HudStep};
  };
  // His own draw budget and the glow of the corridors.
- if (_now>=FC_NextFeel) then {FC_NextFeel=_now+0.45; FC_FxLeft=64};
+ if (_now>=FC_NextFeel) then {FC_NextFeel=_now+0.45; FC_FxLeft=36};
  if (_now>=FC_WingGlow) then {FC_WingGlow=_now+0.2; call FC_LaneGlow};
  call FC_CommsTick;
 };
@@ -249,7 +249,7 @@ FC_WingMain = {
  private ["_kd","_ku"];
  call FC_WingOpen; call FC_HudOpen;
  if (FC_Error!="") exitWith {call FC_Abort};
- FC_Focus=[327,512,0]; [FC_Focus,205,0,1] call FC_Pan; FC_LastTime=diag_tickTime; FC_Running=true;
+ FC_Focus=[327,512,0]; [FC_Focus,96,0,1] call FC_Pan; FC_LastTime=diag_tickTime; FC_Running=true;
  _kd=(findDisplay 46) displayAddEventHandler ["KeyDown","_this call FC_KeyDown"];
  _ku=(findDisplay 46) displayAddEventHandler ["KeyUp","_this call FC_KeyUp"];
  call FC_Dock; false call FC_Layer; call FC_OpenCommand;

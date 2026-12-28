@@ -4,6 +4,8 @@
 
 Iron Vector is a set of missions plus a small addon. Three of the missions also run with two players. The addon holds what the engine must load at start: terrain, sound and pictures. Everything else, from the camera to the enemy, is SQF inside the mission.
 
+That split is what makes it a framework: rules, units and waves are tables in SQF, a map is one table plus one world, and the build tools put them together. The overview lists [what to change for your own RTS](../README.md#what-to-change).
+
 ```mermaid
 flowchart TB
   L[IronVector.cmd] -->|copies| P[19 mission archives]
@@ -67,9 +69,34 @@ Only `init.sqf` loads files. A module never loads another one, so the load order
 
 1. `onEachFrame` moves the camera and the hulls, applies finished routes and draws the panel.
 2. A scheduled loop runs five times per second for economy, sectors, construction, squads and the enemy.
-3. Path searches run in the background and hand over their result. The frame callback publishes it.
+3. Path searches run in scripts of their own and hand over their result. The frame callback publishes it.
 
 Damage handlers only record what happened. The next tick acts on it. That keeps two events in the same frame from changing the map graph twice.
+
+## Rendering and frame budget
+
+`FC_OpenWorld` in `fc_world` sets the scene once, at the start of a mission. `FC_Pan` places the camera in every frame.
+
+| Setting | Value | Reason |
+|---|---|---|
+| Camera height | Opens at 96 m, 45 to 260 m with the wheel | Vehicles stay large enough to recognize by their outline |
+| Camera angle | 50 degrees down when close, 57 degrees when far out | Turrets and hull sides show up close, the layout of the field from above |
+| `camSetFov` | 0.68 | Larger vehicles from the same height, and less of the far field |
+| `setDate` | 15 June, 16:50, clear sky | Low sun from the side, so vehicles and walls throw a visible shadow |
+| `ColorCorrections` | Contrast 1.14 | Separates vehicles from sand and concrete. Not used on a dedicated server |
+| `setTerrainGrid` | 12.5 | Fewer terrain triangles |
+| `setViewDistance` | 750 | About the diagonal of the 640 x 400 m battlefield |
+| `enableEnvironment` | `false` | No ambient life to simulate |
+
+The interface and the effects have a budget of their own:
+
+- **Panel.** `FC_HudStep` refreshes the panel five times per second, in four parts on four frames.
+- **Marks in the field.** `FC_HudFrame` moves rings, health bars and sector signs up to 30 times per second. Marks and panel take turns, so no frame pays for both.
+- **Cached writes.** `FC_Place` commits a control only when its position or size has changed. The colors, ring textures and counters that repeat most are remembered and skipped when they are the same.
+- **No allocation.** Every control exists from the start. A marker that is not needed shrinks to nothing.
+- **Particles.** `FC_Puff` draws from one budget of 36 drops, refilled every 0.45 seconds. The last ten are reserved for the player's own gun in the gunner seat. There are no particle source objects.
+
+For weaker computers, start with `setViewDistance`, `setTerrainGrid` and `FC_FxLeft`. For stronger ones, raise the same three.
 
 ## Who plays the enemy
 
@@ -98,11 +125,13 @@ sequenceDiagram
 - `fc_mp` knows nothing of the battle. The mission fills in six small functions, such as price, ownership and run. Untouched, the gate refuses everything.
 - The hash covers the seven numbers of the snapshot, not the whole battlefield.
 
-**Limits.** Arma 2 OA does not tell a server which machine sent a variable, and it lets any client publish any global variable. The gate is therefore an honest referee, not cheat protection. The gate passed on a real dedicated server with a headless client on the same PC, and so did a short siege of two waves with a late join. A siege with two people has not been played yet.
+**Limits.** Arma 2 OA does not tell a server which machine sent a variable, and it lets any client publish any global variable. The gate is therefore an honest referee, not cheat protection. Scripted runs with a dedicated server and a headless client cover the gate, late joins and a compressed siege of two waves.
 
 ## Pathfinding
 
 The battlefield is a grid of 64 x 40 cells of 10 m. Each map table stores the open edges of that grid for all four states of its two crossings, plus route trees to the sectors. When a gate falls, the game switches to the graph of the new state and replans the units that were heading that way. Most orders read a stored tree. Free targets use an A* search.
+
+Orders wait in a queue. Dodges go first, then the player's units, then the rest. A frame takes one search at most, and the running match writes the count, the 95th percentile and the longest search time to the log every 30 seconds (`IV_FC|PATH`).
 
 ## Terrain
 

@@ -1,6 +1,13 @@
 # Contributing
 
-Bug reports, balance notes, scripts, maps and chapters are all welcome.
+Iron Vector is an open-source RTS framework for Arma 2: Operation Arrowhead. Bug reports, balance notes, scripts, maps, factions and chapters are all welcome. So are forks: take it, rename it and build your own RTS on it.
+
+## Good places to start
+
+- **Units and balance.** Prices, armor and waves are tables. The last waves of Crown Basin and the enemy budgets reward careful tuning.
+- **Traffic.** Two columns that want the same causeway, and tanks in tight gaps between parked vehicles, are the hardest cases for `fc_drive_g2.sqf`.
+- **Co-op.** Support strikes, doctrines and refunds belong to the first commander. Each one can become a checked command for the second.
+- **Content.** A new faction, a new map or a new campaign shows best what the framework can do.
 
 ## Report a problem
 
@@ -18,6 +25,15 @@ build\IronVector.cmd
 ```
 
 The packages are optional. They decode the sounds during verification.
+
+## The loop
+
+1. Edit a script in `src/sqf`.
+2. Run `python -B scripts/build_missions.py`. It writes a playable copy to `build` and leaves `release` alone.
+3. Run `build\IronVector.cmd` and play your change.
+4. When it is right, run `python -B scripts/build_missions.py --release` to update the missions and the manifest.
+
+Pictures, dialogs and map tables live inside each mission. Unpack one mission with `--unpack`, change the files and pack it again with `--pack`. Do that after step 2, because a full build writes all nineteen missions again. To keep such a change, copy the packed mission from `build/pbo` to `release/pbo` and run `--release`.
 
 ## SQF for OA 1.64
 
@@ -39,6 +55,21 @@ Arma 2 OA is older than most SQF guides. Arma 3 commands fail here, sometimes wi
 
 `src/sqf/fc_roster_g2.sqf` holds one row per unit: name, price, supply, tier, build time, classes, role, turret weapon, damage factor, paint slots and ammunition type. Use classes of Arma 2 or Operation Arrowhead only, so that nobody needs an extra addon. The number of paint slots must match `hiddenSelections` of the class. If it does not, the match stops with a message that names the class. Update [docs/ROSTER.md](docs/ROSTER.md) in the same change.
 
+## Change a faction
+
+A faction is one position in several tables, in the order VNG, SRF, BST. The quickest way to a new one is to replace one of the three.
+
+| Table | Script | Contents |
+|---|---|---|
+| `FC_Catalog`, `FC_Extra` | `fc_roster_g2.sqf` | The eight units, and hulls that only a power brings |
+| `FC_BaseTypes` | `fc_roster_g2.sqf` | Command post, factory and support yard |
+| `FC_Gunners`, `FC_Paints`, `FC_Tags` | `fc_roster_g2.sqf` | Crew class, paint texture and short name |
+| `FC_SetupLabels`, `FC_Dossier` | `fc_setup_g2.sqf` | Names, portraits and texts on the setup screen |
+| `FC_DocNames`, `FC_SupportNames` | `fc_callin_g2.sqf` | Two doctrines and their powers |
+| `FC_PowerNames`, `FC_PowerCost`, `FC_PowerWait`, `FC_StrikeRows` | `fc_promo_g2.sqf` | Three promotion powers |
+
+The paint is a `.paa` texture inside each mission. The siege always brings the third faction, and its waves name units by their row in `FC_Catalog`.
+
 ## Add a map
 
 A map has two parts.
@@ -51,9 +82,11 @@ python -B scripts/build_missions.py --unpack RelayMesa_Skirmish
 python -B scripts/build_missions.py --pack build/missions/<folder>
 ```
 
-Rename the folder after your world, change `addOns[]` in `mission.sqm` and replace the map table. The table holds the grid, routes, building pads, crossings and object checks. The terrain and table generators are not published, so plan to write your own. Then add the name to `FC_Theaters` in `fc_setup_g2.sqf`, to `FC_Scenarios` in every map table and to the selector in `description.ext`.
+Rename the folder after your world, change `addOns[]` in `mission.sqm` and replace the map table. The table holds the grid, routes, building pads, crossings and object checks. Write your own generator for the terrain and the table: the ones of this project are not part of the repository, but [`scripts/pbo.py`](scripts/pbo.py) opens the finished files as examples. Then add the name to `FC_Theaters` in `fc_setup_g2.sqf`, to `FC_Scenarios` in every map table and to the selector in `description.ext`.
 
 Every sector and both bases must stay reachable in all four states of the two crossings.
+
+The tools know the maps and files of this release. If you add some, extend the pattern `TABLE` in `scripts/build_missions.py` (map tables `map01.sqf` to `map08.sqf`), the counts `ADDON_COUNT` and `MISSION_COUNT` in `scripts/verify_release.py`, the file patterns in `src/launcher/IronVector.cmd` and the rows of `release/MOD_MANIFEST.json`.
 
 ## Add a chapter
 

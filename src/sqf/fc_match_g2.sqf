@@ -71,7 +71,7 @@ FC_NewMatch = {
   FC_Opening=call FC_Units; FC_Rebuild=false;
   diag_log format ["IV_FC|OPENING|units=%1|groups=%2|vehicles=%3",count allUnits,count allGroups,count vehicles];
  };
- if (FC_Campaign) then {call FC_CinemaOpen} else {if (FC_Proof) then {"battle" call FC_ProofView} else {[FC_Focus,205,0,1] call FC_Pan}};
+ if (FC_Campaign) then {call FC_CinemaOpen} else {if (FC_Proof) then {"battle" call FC_ProofView} else {[FC_Focus,96,0,1] call FC_Pan}};
  if (FC_Coop) then {call FC_CoopOpen};
  if (FC_Head) exitWith {};
  call FC_Dock; false call FC_Layer; 0 call FC_HudTick; call FC_OpenCommand;

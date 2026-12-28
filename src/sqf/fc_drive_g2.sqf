@@ -385,7 +385,7 @@ FC_ApplyMotion = {
  };
  if (_v==FC_Seat) then {_slip=0};
  _vz=_vz min 3.2;
- _v engineOn true;
+ if (!isEngineOn _v) then {_v engineOn true};
  if (FC_Proof && {_v==FC_Seat}) then {
   private ["_pt","_al","_cp","_sp","_ax","_ay","_az","_na","_nu"];
   _pt=_v getVariable ["fcPitch",0];

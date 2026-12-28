@@ -23,7 +23,7 @@ FC_Reset = {
  FC_Keys=[]; FC_End=false; FC_Restart=false; FC_Toggle=false; FC_VHeld=false; FC_Flank=false;
  FC_Selected=0; FC_Selection=[0]; FC_Groups=[[],[],[],[],[]]; FC_Down=[]; FC_LastPick=-1; FC_LastGroup=-1;
  FC_RingAt=[]; FC_RingBad=false; FC_PingSerial=-1; FC_NextAck=0; FC_ClickFrame=-1; FC_Yaw=0; FC_RingUntil=0; FC_NextHud=0;
- FC_Focus=[327,512,0]; FC_Z=205; FC_Floor=getTerrainHeightASL FC_Focus;
+ FC_Focus=[327,512,0]; FC_Z=96; FC_Floor=getTerrainHeightASL FC_Focus;
  FC_Transition=""; FC_DirectId=-1; FC_Seat=objNull; FC_Parked=objNull;
  FC_VShots=0; FC_OtherEvents=0; FC_ReturnChecked=false; FC_EnterMs=-1; FC_ExitMs=-1;
  FC_NextTrigger=0; FC_ProofTarget=objNull; FC_MinFps=1000; FC_NextAI=0; FC_Strategy=0;

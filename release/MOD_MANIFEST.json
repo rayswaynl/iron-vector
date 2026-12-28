@@ -61,80 +61,80 @@
   },
   "missions": {
     "G2_Ch01_SaltLineBreak.iv_map01_foundry_basin.pbo": {
-      "bytes": 2694558,
-      "sha256": "711bceeef1a57956acffa7430775191ec21676d3c1c0bdb919a9492dd539ec0a"
+      "bytes": 2696487,
+      "sha256": "f1da6f0e2441775d1a921bed388dec28544fedfbe19c9560bc99650ac7d05c1e"
     },
     "G2_Ch02_DerrickHoldout.iv_map02_twin_wells.pbo": {
-      "bytes": 2678190,
-      "sha256": "c7a103d4fa8182725cd5c9d8468b3da4dd7e6510ee745c174d98336c4de751f8"
+      "bytes": 2680119,
+      "sha256": "536fd2e3f2d719f9e3eeb442c6cd3320e00564e53ba1029a8a5b4312d19868d1"
     },
     "G2_Ch03_QuayPincer.iv_map03_manifest_quay.pbo": {
-      "bytes": 2708980,
-      "sha256": "0728188d88419f287b7280fabc52c8039e4611b9062a4871a43c06f1424ff8b6"
+      "bytes": 2710909,
+      "sha256": "e7da58d996314dfbf8419427ea94950e9db18df61614807e8a8541e3458312a0"
     },
     "G2_Ch04_IronSpearhead.iv_map04_wash_road.pbo": {
-      "bytes": 2679496,
-      "sha256": "11c11612e45f09d9cf6fd1ad1adb56ea3fcf72ce2f49fdffa867d654909d6346"
+      "bytes": 2681425,
+      "sha256": "534525d17afe9b538fc13e9a28bbe5ee8ee75ececb81186b1fe03dfc0c632cb7"
     },
     "G2_Ch05_SwitchyardBreach.iv_map05_rail_yard.pbo": {
-      "bytes": 2706927,
-      "sha256": "978c4b8a01b69c4303b99340a8fa3f297b558f2e08fc2d5aebd383a31fe8aa7e"
+      "bytes": 2708856,
+      "sha256": "a2fe58fa02f5256a1f4effd94b7f2723ffcf5ad50b4ea85b3d6ad83d9d2cf91b"
     },
     "G2_Ch06_LockgateSqueeze.iv_map06_drydock_channel.pbo": {
-      "bytes": 2686921,
-      "sha256": "1207f606569a440cdb783ada2ab8ab8280a2b31bd3ce7a7cef0772b8c73d772a"
+      "bytes": 2688850,
+      "sha256": "12d32f8fd89a10012ba8dd67fed0843c609e449c104cf8018c6d339a4b117b96"
     },
     "G2_Ch07_SignalHold.iv_map07_relay_mesa.pbo": {
-      "bytes": 2699202,
-      "sha256": "455fbc5b3361a8865bb581d6856e3279ae4b9f7456bd69e56da4d601b82f6f94"
+      "bytes": 2701131,
+      "sha256": "deafe3ad809369ba7a5f9b6fb8264509813c96d0a8064bdbb91648af9dddc2e2"
     },
     "G2_Ch08_CrownFinale.iv_map08_crown_basin.pbo": {
-      "bytes": 2681249,
-      "sha256": "820f5916e85f863f3c52aaaeb2bb81d38720501af572cf7719892884ea2c499c"
+      "bytes": 2683178,
+      "sha256": "ece8b40018b7bef30e80a96fe7b0082ce360276eae5ef1551719530a48ecb153"
     },
     "G2_CrownBasin_Siege.iv_map08_crown_basin.pbo": {
-      "bytes": 2678204,
-      "sha256": "6131a7fbaeb8a0725a578015a6c638aecda6b9fac673771182686b8b84ea8bb2"
+      "bytes": 2680133,
+      "sha256": "0d16af2b1c059e21b808f00593c235253990e0bc482ebd318dcafc28049c4d47"
     },
     "G2_CrownBasin_Skirmish.iv_map08_crown_basin.pbo": {
-      "bytes": 2678132,
-      "sha256": "17b90b38ac2bc588bbcfb57fc9c768e643b04ed1f7a8596258969595cea2729a"
+      "bytes": 2680061,
+      "sha256": "53bedcfff6aae0a6091d4d3b97f12b3f0a93e59b978f0ac226624b55ec5d310b"
     },
     "G2_DrydockChannel_Skirmish.iv_map06_drydock_channel.pbo": {
-      "bytes": 2685061,
-      "sha256": "2612dcfd07f6281c6d02f659c41ee91327b4613a419cf6f210267cad5e726d31"
+      "bytes": 2686990,
+      "sha256": "fd824ccc45ce1330824f9fbd9cbb0dcf71429dde496de2ccf5d3808a9cf86396"
     },
     "G2_FoundryBasin_Siege.iv_map01_foundry_basin.pbo": {
-      "bytes": 2693156,
-      "sha256": "cd5e481c20fbe024b45e80814679cf1e04156327b1d721ba04dd64d779ea84b9"
+      "bytes": 2695085,
+      "sha256": "9051f0ad1b63dbd82b004f3ca5e6286c182ea04d69b7c35a066330845e7382ce"
     },
     "G2_FoundryBasin_Skirmish.iv_map01_foundry_basin.pbo": {
-      "bytes": 2693084,
-      "sha256": "7cc371757b91116b9f1c71d9d218a9516b75517fd228e94f9f368db1375e8243"
+      "bytes": 2695013,
+      "sha256": "c499e77cb073157a9e10838264b89f0d531f2fede9e7e1f6e670a6adec566d49"
     },
     "G2_ManifestQuay_Siege.iv_map03_manifest_quay.pbo": {
-      "bytes": 2707577,
-      "sha256": "035d476b856bbeff823d78dab2de66030fc83220c0a25d98d611dcf6df7bb103"
+      "bytes": 2709506,
+      "sha256": "3779a284f3155bb7dcd47c5541fa3a9cdf0193d073b83adecba7c6c2a31a1830"
     },
     "G2_ManifestQuay_Skirmish.iv_map03_manifest_quay.pbo": {
-      "bytes": 2707505,
-      "sha256": "da0e65bd943c8ae0119bae707f913d55d019cfa97fd53dd7fc3384df7c3ab27a"
+      "bytes": 2709434,
+      "sha256": "a059c62b96f89852226b65f1135801f642398b4a92eafb5ca58cea985bfb2bba"
     },
     "G2_RailYard_Skirmish.iv_map05_rail_yard.pbo": {
-      "bytes": 2704921,
-      "sha256": "e1afeb5a587152ee547c40faaecff83cbe4a51bff53ff743e30a9cf7273f48f9"
+      "bytes": 2706850,
+      "sha256": "626d6869838325bdfd0e49f9634338a45d553118d6e2bbe94ff366ebec5efbd7"
     },
     "G2_RelayMesa_Skirmish.iv_map07_relay_mesa.pbo": {
-      "bytes": 2697083,
-      "sha256": "12536f1b50493cae3872d2b0d2a0428e514e52209d0283c077e586e8dc8c83ce"
+      "bytes": 2699012,
+      "sha256": "0e04c9c0c531dc5c885f571f1bc33c4299f8de502c8d6033a41c2a51209c6797"
     },
     "G2_TwinWells_Skirmish.iv_map02_twin_wells.pbo": {
-      "bytes": 2676696,
-      "sha256": "e1f7bb718af66f50b9a0244c12ec1c403d751062e3fd99a479cb84e3ce3003e1"
+      "bytes": 2678625,
+      "sha256": "c845e3380bb31ce4445dd14efbba782ab74fa6e299ebcbc2115c47c4629a8c88"
     },
     "G2_WashRoad_Skirmish.iv_map04_wash_road.pbo": {
-      "bytes": 2678345,
-      "sha256": "cff20a2d97e0a00ac1b5d4fa9c83c1d98e27df3f3d97040ea6559d1428d4a559"
+      "bytes": 2680274,
+      "sha256": "356206a133f729d5befa191769c31ad571183c4dd16bbadfdafe1bf871abfab4"
     }
   },
   "files": {
